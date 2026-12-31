@@ -7,6 +7,7 @@ window.PROJELER = [
     "kategori": "Ticari",
     "yer": "",
     "yil": "",
+    "animasyon": { "sira": 4, "dosya": "projeler/bone-monte/animasyon.mp4", "kucuk": "projeler/bone-monte/animasyon-k.mp4", "kapak": "projeler/bone-monte/animasyon.webp", "en": 1080, "boy": 1080, "aciklama": "Gündelik akış içinde iç mekân", "aciklamaEn": "The interior in its daily flow" },
     "metin": [
       "Bir kahve molasını mekân deneyimine dönüştüren bir tasarım.",
       "Bone - Monte'de, içeri adım atıldığı anda kendini hissettiren, sıcak ve akılda kalan bir atmosfer kurguladık. Işığı yalnızca aydınlatan bir unsur olarak değil, mekânın kimliğini belirleyen ana fikir olarak ele aldık.",
@@ -97,6 +98,7 @@ window.PROJELER = [
     "kategori": "Ticari",
     "yer": "",
     "yil": "",
+    "animasyon": { "sira": 1, "dosya": "projeler/ekmira-firin/animasyon.mp4", "kucuk": "projeler/ekmira-firin/animasyon-k.mp4", "kapak": "projeler/ekmira-firin/animasyon.webp", "en": 1080, "boy": 1080, "aciklama": "Işıklar birer birer yanıyor", "aciklamaEn": "The lights come on one by one" },
     "metin": [
       "Her detayında kendine özgü bir karakter taşıyan bir mekân.",
       "Ekmira Fırın projesinde, fırın kültürünün sıcaklığını modern mimarinin yalın çizgileriyle yeniden yorumladık. Zeytin yeşilinin sofistike dokunuşu, toprak tonlarının doğal bütünlüğü ve tavanda öne çıkan özgün aydınlatma tasarımıyla mekâna bir kimlik kazandırdık.",
@@ -148,6 +150,7 @@ window.PROJELER = [
     "kategori": "Konut",
     "yer": "",
     "yil": "",
+    "animasyon": { "sira": 5, "dosya": "projeler/ns-konut/animasyon.mp4", "kapak": "projeler/ns-konut/animasyon.webp", "en": 720, "boy": 720, "aciklama": "Yatak odası ve gün ışığı", "aciklamaEn": "The bedroom and daylight" },
     "metin": [
       "Günün temposundan uzaklaşıp kendine dönmek için tasarlanmış bir yaşam alanı.",
       "NŞ Konut'ta yatak odası ve banyoyu aynı hikâyenin iki bölümü olarak ele aldık. Yumuşak geçişler ve katmanlı ışıkla, dinlenme hissini öne çıkaran sakin bir atmosfer oluşturduk.",
@@ -189,6 +192,7 @@ window.PROJELER = [
     "kategori": "Ticari",
     "yer": "",
     "yil": "",
+    "animasyon": { "sira": 3, "dosya": "projeler/kovan-firin/animasyon.mp4", "kucuk": "projeler/kovan-firin/animasyon-k.mp4", "kapak": "projeler/kovan-firin/animasyon.webp", "en": 1080, "boy": 1080, "aciklama": "Akşam saatlerinde cephe ve sokak", "aciklamaEn": "The façade and the street in the evening" },
     "metin": [
       "Kovan Fırın projesinde geleneksel fırın kültürünün sıcak ve samimi atmosferini, çağdaş mimarinin yalın ve zarif çizgileriyle bir araya getirdik. Projenin tasarım dilinde sıcaklık, malzeme uyumu ve detayların birbiriyle kurduğu bütünlük ön planda tutuldu.",
       "İç mekânda tercih edilen krem ve kırık beyaz tonları, mekâna aydınlık ve ferah bir karakter kazandırırken; doğal ahşap yüzeyler ve bal tonlarındaki kahverengi seramikler tasarıma sıcaklık ve derinlik kattı. Açık renk mermer detaylar, koyu metal profiller ve cam yüzeyler ise bu sıcak paleti dengeleyerek modern bir görünüm oluşturdu.",
@@ -238,6 +242,7 @@ window.PROJELER = [
     "kategori": "Ticari",
     "yer": "",
     "yil": "",
+    "animasyon": { "sira": 2, "dosya": "projeler/basak-firin/animasyon.mp4", "kucuk": "projeler/basak-firin/animasyon-k.mp4", "kapak": "projeler/basak-firin/animasyon.webp", "en": 1080, "boy": 1920, "aciklama": "Eskiz, gece görünümüne dönüşüyor", "aciklamaEn": "The sketch turns into the night view" },
     "metin": [
       "Bir mekânı özel kılan, yalnızca bütünü değil; her detayın birbiriyle kurduğu ilişkidir.",
       "Başak Fırın’ın iç mekân tasarımında, toprak tonlarını farklı doku ve yüzeylerle bir araya getirerek güçlü bir görsel bütünlük oluşturduk. Kavisli teşhir üniteleri, ritmik tavan detayları, özel tasarım raflar ve özenle konumlandırılmış aydınlatmalarla mekânın karakterini şekillendirdik.",
