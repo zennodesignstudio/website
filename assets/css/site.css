@@ -113,7 +113,7 @@ ul { padding: 0; list-style: none; }
 .giris { --gorsel: min(calc(100svh - var(--ust)), 56vw); display: grid; grid-template-columns: 1fr var(--gorsel); }
 .giris-gorsel { width: var(--gorsel); height: auto; }
 .giris-yazi { container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: clamp(24px, 9svh, 88px) clamp(28px, 3vw, 56px) clamp(24px, 4svh, 40px) var(--kenar); }
-.giris h1 { margin-left: -.03em; font-size: min(18.6cqi, 15svh, 10rem); line-height: 1; letter-spacing: -.04em; white-space: nowrap; }
+.giris h1 { margin-left: -.03em; font-size: min(17cqi, 13.8svh, 9.2rem); line-height: 1; letter-spacing: -.04em; white-space: nowrap; }
 .satir { display: block; overflow: clip; overflow-clip-margin: .3em; }
 .satir > span { display: block; }
 .halka { display: inline-block; width: .38em; height: .38em; margin-left: .03em; border: .082em solid; border-radius: 50%; vertical-align: .44em; }
@@ -122,13 +122,13 @@ ul { padding: 0; list-style: none; }
 .giris-alt .giris-proje { text-decoration: none; }
 .giris-alt a:hover { text-decoration: underline 2px; }
 
-:lang(en) .giris h1 { font-size: min(17cqi, 15svh, 10rem); }
+:lang(en) .giris h1 { font-size: min(15.6cqi, 13.8svh, 9.2rem); }
 
 @media (max-width: 800px), (max-aspect-ratio: 1/1) {
   .giris { display: flex; flex-direction: column; }
   .giris-gorsel { order: -1; width: 100%; }
   .giris-yazi { gap: 24px; padding: 32px var(--kenar) 40px; }
-  .giris h1, :lang(en) .giris h1 { order: -1; font-size: min(16.6cqi, 8rem); }
+  .giris h1, :lang(en) .giris h1 { order: -1; font-size: min(15.2cqi, 7.4rem); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -247,6 +247,12 @@ form [aria-invalid="true"] { border-bottom-color: #9c2f1c; }
 .hata { color: #9c2f1c; font-size: 1rem; }
 .dugme { justify-self: start; padding: 16px 32px; border: 0; background: var(--kahve); color: var(--krem); cursor: pointer; transition: background-color .3s; }
 .dugme:hover { background: var(--zeytin); }
+.cagri { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(32px, 4vw, 56px); }
+.cagri .dugme { border: 1px solid var(--kahve); text-align: center; text-decoration: none; }
+.cagri .dugme:hover { border-color: var(--zeytin); }
+.cagri .dugme-cizgi { background: transparent; color: var(--kahve); }
+.cagri .dugme-cizgi:hover { background: var(--kahve); border-color: var(--kahve); color: var(--krem); }
+form :is(input, textarea) { scroll-margin-block: 160px; }
 
 /* Alt alan */
 .alt { padding: clamp(56px, 7vw, 112px) var(--kenar) 32px; background: var(--kahve); color: var(--krem); }
@@ -259,6 +265,7 @@ form [aria-invalid="true"] { border-bottom-color: #9c2f1c; }
 
 @media (max-width: 800px) {
   .iletisim { grid-template-columns: 1fr; }
+  .cagri .dugme { flex: 1 1 auto; }
   .alt-ust ul a { padding: 9px 0; }
 }
 
