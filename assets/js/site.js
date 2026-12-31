@@ -1,23 +1,19 @@
 (() => {
   "use strict";
 
-  const kok = document.documentElement;
   const govde = document.body;
   const $ = (s, k = document) => k.querySelector(s);
-  const sinirla = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-  const aralik = (p, a, b) => { const t = sinirla((p - a) / (b - a)); return t * t * (3 - 2 * t); };
   const sakin = matchMedia("(prefers-reduced-motion: reduce)");
 
   /* Üst alan ve mobil menü */
   const ust = $(".ust");
   const dugme = $(".menu-dugme");
   const geriKalan = document.querySelectorAll("main, .alt");
-  let sonY = scrollY;
 
   function menu(acik) {
     govde.classList.toggle("menu-acik", acik);
     dugme.setAttribute("aria-expanded", String(acik));
-    dugme.setAttribute("aria-label", acik ? "Menüyü kapat" : "Menüyü aç");
+    dugme.textContent = acik ? "Kapat" : "Menü";
     geriKalan.forEach((e) => { e.inert = acik; });
   }
   dugme.addEventListener("click", () => menu(dugme.getAttribute("aria-expanded") !== "true"));
@@ -27,138 +23,69 @@
   });
   matchMedia("(min-width: 801px)").addEventListener("change", () => menu(false));
 
+  /* Menüde bulunulan bölümü işaretle */
+  const baglar = [...document.querySelectorAll('.menu a[href^="#"]')];
+  const bolumler = baglar.map((a) => $(a.getAttribute("href")));
   function ustGuncelle() {
-    const y = scrollY;
-    ust.classList.toggle("dolu", y > 40);
-    if (Math.abs(y - sonY) > 6) {
-      ust.classList.toggle("sakli", y > sonY && y > 120);
-      sonY = y;
-    }
+    ust.classList.toggle("dolu", scrollY > 8);
+    const sinir = innerHeight * 0.4;
+    let secili = -1;
+    bolumler.forEach((b, i) => { if (b.getBoundingClientRect().top <= sinir) secili = i; });
+    baglar.forEach((a, i) => { if (i === secili) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
   }
-
-  /* Açılış: logodaki daire mekâna açılan pencereye dönüşür */
-  const acilis = $(".acilis");
-  const kure = $(".kure");
-  let ac = null;
-
-  if (acilis) {
-    const MERKEZ = { x: 1655.35, y: 757, rx: 56.85, ry: 64.6 };
-    const KUTU = { x: 205, y: 625, w: 1589 };
-    const marka = $(".marka svg");
-    const halka = $("#halka");
-    const harfler = $("#harfler");
-    const altYazi = $(".marka-alt");
-    const mekan = $(".mekan");
-    const cizim = $(".mekan svg");
-    const hacim = $(".hacim");
-    const isik = $(".isik");
-    const soz = $(".soz");
-    let o = {};
-
-    const olc = () => {
-      const s = $(".sahne").getBoundingClientRect();
-      const m = marka.getBoundingClientRect();
-      const k = m.width / KUTU.w;
-      const mobil = s.width <= 800;
-      const x0 = m.left - s.left + (MERKEZ.x - KUTU.x) * k;
-      const y0 = m.top - s.top + (MERKEZ.y - KUTU.y) * k;
-      const ilk = mobil ? (Math.min(s.width, s.height * 0.5) * 0.19) / (MERKEZ.rx * k) : 1;
-      o = {
-        w: s.width, h: s.height, k, x0, y0, ilk,
-        bx: mobil ? s.width / 2 : x0,
-        by: mobil ? Math.min(s.height * 0.36, m.top - s.top - 20) : y0,
-        son: Math.max(ilk, (Math.hypot(s.width, s.height) / 2 / (MERKEZ.rx * k)) * 1.06)
-      };
-    };
-
-    const ciz = () => {
-      const p = sinirla(-acilis.getBoundingClientRect().top / (acilis.offsetHeight - o.h));
-      const b = aralik(p, 0, 0.56);
-      const olcek = o.ilk * Math.pow(o.son / o.ilk, b);
-      const x = o.bx + (o.w / 2 - o.bx) * b;
-      const y = o.by + (o.h / 2 - o.by) * b;
-      const rx = MERKEZ.rx * o.k * olcek;
-      const ry = MERKEZ.ry * o.k * olcek;
-      const yakin = Math.max(0.3,
-        Math.min(rx * 1.06, Math.max(x, o.w - x)) / (o.w / 2),
-        Math.min(ry * 1.06, Math.max(y, o.h - y)) / (o.h / 2));
-
-      mekan.style.clipPath = b >= 1 ? "none" : `ellipse(${rx * 1.06}px ${ry * 1.06}px at ${x}px ${y}px)`;
-      cizim.style.transform = `translate(${x - o.w / 2}px, ${y - o.h / 2}px) scale(${yakin})`;
-      halka.setAttribute("transform",
-        `translate(${MERKEZ.x + (x - o.x0) / o.k} ${MERKEZ.y + (y - o.y0) / o.k}) scale(${olcek}) translate(${-MERKEZ.x} ${-MERKEZ.y})`);
-      halka.style.visibility = b >= 1 ? "hidden" : "";
-      const sol = 1 - aralik(p, 0.06, 0.26);
-      harfler.style.opacity = altYazi.style.opacity = sol;
-      hacim.style.opacity = aralik(p, 0.3, 0.54);
-      isik.style.opacity = aralik(p, 0.52, 0.72);
-      const s = aralik(p, 0.64, 0.8);
-      soz.style.opacity = s;
-      soz.style.visibility = s > 0.02 ? "visible" : "hidden";
-      soz.style.transform = `translateY(${(1 - s) * 28}px)`;
-    };
-
-    const temizle = () => {
-      halka.removeAttribute("transform");
-      [mekan, cizim, halka, harfler, altYazi, hacim, isik, soz].forEach((e) => e.removeAttribute("style"));
-    };
-
-    ac = { olc, ciz, temizle };
-  }
-
-  function kureGuncelle() {
-    const k = kure.parentElement.getBoundingClientRect();
-    const p = sinirla((innerHeight - k.top) / (innerHeight + k.height));
-    kure.style.transform = `translate(${(0.5 - p) * 70}%, ${p * 110}%)`;
-  }
-
   let bekliyor = false;
-  function kare() {
-    bekliyor = false;
-    ustGuncelle();
-    if (sakin.matches) return;
-    if (ac) ac.ciz();
-    if (kure) kureGuncelle();
-  }
-  const iste = () => { if (!bekliyor) { bekliyor = true; requestAnimationFrame(kare); } };
-
-  function kur() {
-    kok.classList.toggle("hareketli", Boolean(ac) && !sakin.matches);
-    if (ac) { if (sakin.matches) ac.temizle(); else ac.olc(); }
-    if (kure && sakin.matches) kure.removeAttribute("style");
-    iste();
-  }
-  kur();
+  const iste = () => {
+    if (bekliyor) return;
+    bekliyor = true;
+    requestAnimationFrame(() => { bekliyor = false; ustGuncelle(); });
+  };
+  ustGuncelle();
   addEventListener("scroll", iste, { passive: true });
-  addEventListener("resize", kur);
-  sakin.addEventListener("change", kur);
+  addEventListener("resize", iste);
+
+  /* Hakkımızda: logo cephenin arkasından yükselir */
+  const cephe = $(".cephe");
+  if (cephe && !sakin.matches && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("hareketli");
+    const gozcu = new IntersectionObserver(([g]) => {
+      if (g.isIntersecting) { cephe.classList.add("gorundu"); gozcu.disconnect(); }
+    }, { threshold: 0.35 });
+    gozcu.observe(cephe);
+  }
 
   /* Projeler */
+  const liste = window.PROJELER || [];
   const KATEGORILER = ["Konut", "Ticari", "Konsept"];
   const oge = (ad, ozellik = {}, ...cocuk) => {
     const e = Object.assign(document.createElement(ad), ozellik);
     e.append(...cocuk);
     return e;
   };
-  const gorsel = (g, ozellik = {}) =>
-    oge("img", { src: g.dosya, alt: g.aciklama || "", width: g.en || 1600, height: g.boy || 1200, decoding: "async", ...ozellik });
+  const gorsel = (g, sizes, ozellik = {}) => {
+    const buyukEn = g.en, kucukEn = Math.round(g.en * 900 / Math.max(g.en, g.boy));
+    return oge("img", { ...ozellik, alt: g.aciklama || "", width: g.en, height: g.boy, decoding: "async", sizes,
+      srcset: g.kucuk ? `${g.kucuk} ${kucukEn}w, ${g.dosya} ${buyukEn}w` : "", src: g.dosya });
+  };
   const baglanti = (p) => `proje.html?proje=${encodeURIComponent(p.kod)}`;
-  const projeleriAl = () =>
-    fetch("projeler/projeler.json").then((r) => (r.ok ? r.json() : [])).catch(() => []);
 
   const izgara = $("#proje-liste");
-  if (izgara) projeleriAl().then((liste) => {
-    if (!liste.length) return;
+  if (izgara && liste.length) {
     const suzgec = $(".suzgec");
+    const gorunumler = document.querySelectorAll("[data-sutun]");
+    let sutun = "4";
+    const boyut = (oran) => `(max-width: 800px) ${Math.round(50 * oran)}vw, ${Math.round((sutun === "2" ? 46 : 23) * oran)}vw`;
+    const kartlar = liste.map((p) => {
+      const g = p.galeri[0], oran = Math.min(1, g.en / g.boy);
+      const li = oge("li", {}, oge("a", { className: "kart", href: baglanti(p) },
+        gorsel({ ...g, aciklama: "" }, boyut(oran), { loading: "lazy" }),
+        oge("div", { className: "kart-yazi" }, oge("h3", { textContent: p.ad }), oge("p", { textContent: p.kategori }))));
+      li.style.setProperty("--oran", g.en / g.boy);
+      return { p, li, oran };
+    });
+    izgara.append(...kartlar.map((k) => k.li));
     const goster = (kategori) => {
-      izgara.replaceChildren(...liste
-        .filter((p) => !kategori || p.kategori === kategori)
-        .map((p) => oge("li", {}, oge("a", { className: "kart", href: baglanti(p) },
-          oge("div", { className: "kart-gorsel" }, gorsel(p.kapak, { loading: "lazy" })),
-          oge("h3", { textContent: p.ad }),
-          oge("p", { textContent: [p.kategori, p.yer].filter(Boolean).join(", ") })))));
-      suzgec.querySelectorAll("button").forEach((d) =>
-        d.setAttribute("aria-pressed", String((d.dataset.kategori || "") === kategori)));
+      kartlar.forEach(({ p, li }) => { li.hidden = Boolean(kategori) && p.kategori !== kategori; });
+      suzgec.querySelectorAll("button").forEach((d) => d.setAttribute("aria-pressed", String(d.dataset.kategori === kategori)));
     };
     ["", ...KATEGORILER.filter((k) => liste.some((p) => p.kategori === k))].forEach((k) => {
       const d = oge("button", { type: "button", textContent: k || "Tümü" });
@@ -166,36 +93,56 @@
       d.addEventListener("click", () => goster(k));
       suzgec.append(d);
     });
+    gorunumler.forEach((d) => d.addEventListener("click", () => {
+      sutun = d.dataset.sutun;
+      izgara.classList.toggle("iki", sutun === "2");
+      gorunumler.forEach((x) => x.setAttribute("aria-pressed", String(x === d)));
+      kartlar.forEach(({ li, oran }) => { $("img", li).sizes = boyut(oran); });
+    }));
     goster("");
-    $(".bos").hidden = true;
-    izgara.hidden = suzgec.hidden = false;
-  });
+    $(".arac").hidden = false;
+  }
 
   /* Proje sayfası */
   const proje = $("#proje");
-  if (proje) projeleriAl().then((liste) => {
+  if (proje) (() => {
     const sira = liste.findIndex((p) => p.kod === new URLSearchParams(location.search).get("proje"));
     if (sira < 0) { $(".proje-yok").hidden = false; return; }
     const p = liste[sira];
+    const resimler = p.galeri;
     document.title = `${p.ad} | Zenno Design Studio`;
+    $('meta[name="description"]').content = `${p.ad}, ${p.altbaslik}. ${p.metin[0] || ""}`;
+
     const kunye = oge("dl");
-    [["Kategori", p.kategori], ["Konum", p.yer], ["Yıl", p.yil]].forEach(([a, d]) => {
+    [["Tür", p.kategori], ["Konum", p.yer], ["Yıl", p.yil], ["Görseller", "3D görselleştirme"]].forEach(([a, d]) => {
       if (d) kunye.append(oge("dt", { textContent: a }), oge("dd", { textContent: d }));
     });
-    const galeri = oge("div", { className: "galeri" });
-    const resimler = p.galeri || [];
-    resimler.forEach((g, i) => {
-      const d = oge("button", { type: "button", className: g.en > g.boy ? "genis" : "" }, gorsel(g, { loading: "lazy" }));
-      d.setAttribute("aria-label", `Büyüt: ${g.aciklama || `${p.ad}, görsel ${i + 1}`}`);
+    const buton = (i, sizes, ozellik) => {
+      const g = resimler[i];
+      const d = oge("button", { type: "button", className: "gorsel-dugme" }, gorsel(g, sizes, ozellik));
+      d.setAttribute("aria-label", `Büyüt: ${g.aciklama}`);
+      d.style.setProperty("--oran", g.en / g.boy);
       d.addEventListener("click", () => buyut(i, d));
-      galeri.append(d);
-    });
-    proje.append(
-      oge("h1", { textContent: p.ad }),
-      oge("div", { className: "proje-giris" }, kunye,
-        oge("div", { className: "proje-metin" }, ...(p.metin || []).map((m) => oge("p", { textContent: m })))),
-      galeri);
-    if (p.kapak) $(".proje-giris").before(gorsel(p.kapak, { className: "kapak", style: "margin-top:clamp(32px,5vw,80px)" }));
+      return d;
+    };
+    proje.append(oge("div", { className: "proje-ust" },
+      oge("div", { className: "proje-yazi" },
+        oge("h1", { textContent: p.ad }),
+        oge("p", { className: "proje-tur", textContent: p.altbaslik }),
+        oge("div", { className: "proje-metin" }, ...p.metin.map((m) => oge("p", { textContent: m }))),
+        kunye),
+      oge("div", { className: "proje-kapak" }, buton(0, "(max-width: 800px) 100vw, 57vw", { fetchPriority: "high" }))));
+
+    /* Kalan görseller ikişerli satırlar; sayı tekse son satır üçlü */
+    const galeri = oge("div", { className: "galeri" });
+    for (let i = 1; i < resimler.length;) {
+      const kalan = resimler.length - i;
+      const adet = kalan === 3 ? 3 : Math.min(2, kalan);
+      const satir = oge("div", { className: "galeri-satir" });
+      for (let k = 0; k < adet; k++, i++) satir.append(buton(i, `(max-width: 800px) 100vw, ${Math.round(92 / adet)}vw`, { loading: "lazy" }));
+      galeri.append(satir);
+    }
+    if (resimler.length > 1) proje.append(galeri);
     if (liste.length > 1) {
       const n = liste[(sira + 1) % liste.length];
       proje.append(oge("a", { className: "sonraki", href: baglanti(n) }, "Sonraki proje", oge("strong", { textContent: n.ad })));
@@ -226,7 +173,7 @@
       basX = null;
     });
     resim.draggable = false;
-  });
+  })();
 
   /* İletişim formu: ziyaretçinin e-posta uygulamasında hazır bir ileti açar */
   const form = $("#iletisim-formu");
