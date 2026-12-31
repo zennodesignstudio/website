@@ -151,6 +151,13 @@ window.PROJELER = [
     "yer": "",
     "yil": "",
     "animasyon": { "sira": 5, "dosya": "projeler/ns-konut/animasyon.mp4", "kapak": "projeler/ns-konut/animasyon.webp", "en": 720, "boy": 720, "aciklama": "Yatak odası ve gün ışığı", "aciklamaEn": "The bedroom and daylight" },
+    "tur": {
+      "kapak": "projeler/ns-konut/360-kapak.webp", "aciklama": "Banyoyu iki ayrı noktadan gezin", "aciklamaEn": "Explore the bathroom from two viewpoints",
+      "noktalar": [
+        { "ad": "Giriş tarafı", "adEn": "Entrance side", "dosya": "projeler/ns-konut/360-1.webp", "kucuk": "projeler/ns-konut/360-1-k.webp", "yon": 0, "bakis": [-28, -10], "gecis": [0, -31] },
+        { "ad": "Pencere önü", "adEn": "By the window", "dosya": "projeler/ns-konut/360-2.webp", "kucuk": "projeler/ns-konut/360-2-k.webp", "yon": 180, "bakis": [212, -10], "gecis": [180, -31] }
+      ]
+    },
     "metin": [
       "Günün temposundan uzaklaşıp kendine dönmek için tasarlanmış bir yaşam alanı.",
       "NŞ Konut'ta yatak odası ve banyoyu aynı hikâyenin iki bölümü olarak ele aldık. Yumuşak geçişler ve katmanlı ışıkla, dinlenme hissini öne çıkaran sakin bir atmosfer oluşturduk.",
