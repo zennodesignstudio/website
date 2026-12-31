@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Zenno Design Studio seçilmiş görsel ve video çalışmaları.">
+  <title>Zenno Design Studio</title>
+  <style>
+    :root {
+      --background: #f4f3ef;
+      --surface: #ffffff;
+      --text: #171716;
+      --muted: #686862;
+      --line: #d9d7d0;
+      --accent: #d7ff37;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--background);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      padding: 0 4vw;
+      background: rgba(244, 243, 239, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .nav-link {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr);
+      gap: 3rem;
+      align-items: end;
+      min-height: 62vh;
+      padding: 8vw 4vw 5vw;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      max-width: 1100px;
+      font-size: clamp(3.2rem, 9vw, 9rem);
+      font-weight: 600;
+      line-height: 0.86;
+      letter-spacing: -0.075em;
+    }
+
+    .hero-copy {
+      max-width: 360px;
+      padding-bottom: 0.6rem;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.5vw, 1.25rem);
+      line-height: 1.55;
+    }
+
+    .hero-copy strong {
+      display: block;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    main {
+      padding: 5vw 4vw 8vw;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 2.25rem;
+    }
+
+    h2 {
+      font-size: clamp(1.7rem, 3vw, 3.2rem);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+    }
+
+    .count {
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: clamp(10px, 1.25vw, 22px);
+    }
+
+    .media {
+      grid-column: span 4;
+      overflow: hidden;
+      aspect-ratio: 1;
+      background: #deddd7;
+    }
+
+    .media img,
+    .media video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 450ms ease, filter 450ms ease;
+    }
+
+    .media img:hover,
+    .media video:hover {
+      transform: scale(1.025);
+    }
+
+    .media video {
+      background: #111;
+    }
+
+    .media.video {
+      grid-column: span 6;
+      aspect-ratio: 16 / 10;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 2.25rem 4vw;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 12vw;
+      }
+
+      .hero-copy {
+        max-width: 560px;
+      }
+
+      .media {
+        grid-column: span 6;
+      }
+
+      .media.video {
+        grid-column: span 12;
+      }
+    }
+
+    @media (max-width: 560px) {
+      header {
+        min-height: 64px;
+      }
+
+      .hero {
+        gap: 2rem;
+        padding-top: 15vw;
+      }
+
+      h1 {
+        font-size: clamp(3.2rem, 19vw, 5.5rem);
+      }
+
+      main {
+        padding-top: 12vw;
+      }
+
+      .section-heading {
+        align-items: flex-end;
+      }
+
+      .gallery {
+        gap: 8px;
+      }
+
+      .media,
+      .media.video {
+        grid-column: span 12;
+        aspect-ratio: 1;
+      }
+
+      footer {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#">Zenno Design Studio</a>
+    <a class="nav-link" href="#work">Çalışmalar</a>
+  </header>
+
+  <section class="hero">
+    <h1>Zenno<br>Design<br>Studio</h1>
+    <div class="hero-copy">
+      <strong>Selected Work / 2026</strong>
+      Görsel kimlik, dijital tasarım ve hareketli içerik çalışmalarından oluşan seçilmiş studio arşivi.
+    </div>
+  </section>
+
+  <main id="work">
+    <div class="section-heading">
+      <h2>Studio Archive</h2>
+      <span class="count">30 görsel · 4 video</span>
+    </div>
+
+    <section class="gallery" aria-label="Zenno Design Studio çalışma galerisi">
+      <figure class="media"><img src="Studio/1.jpg" alt="Zenno Design Studio çalışma 1" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/2.jpg" alt="Zenno Design Studio çalışma 2" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/3.jpg" alt="Zenno Design Studio çalışma 3" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/4.jpg" alt="Zenno Design Studio çalışma 4" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/5.jpg" alt="Zenno Design Studio çalışma 5" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/6.jpg" alt="Zenno Design Studio çalışma 6" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/7.jpg" alt="Zenno Design Studio çalışma 7" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/8.jpg" alt="Zenno Design Studio çalışma 8" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/9.jpg" alt="Zenno Design Studio çalışma 9" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/10.jpg" alt="Zenno Design Studio çalışma 10" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/11.jpg" alt="Zenno Design Studio çalışma 11" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/12.jpg" alt="Zenno Design Studio çalışma 12" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/13.jpg" alt="Zenno Design Studio çalışma 13" loading="lazy"></figure>
+      <figure class="media video">
+        <video src="Studio/24.mp4" controls preload="metadata" aria-label="Zenno Design Studio video 24"></video>
+      </figure>
+      <figure class="media"><img src="Studio/14.jpg" alt="Zenno Design Studio çalışma 14" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/15.jpg" alt="Zenno Design Studio çalışma 15" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/16.jpg" alt="Zenno Design Studio çalışma 16" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/17.jpg" alt="Zenno Design Studio çalışma 17" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/18.jpg" alt="Zenno Design Studio çalışma 18" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/19.jpg" alt="Zenno Design Studio çalışma 19" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/20.jpg" alt="Zenno Design Studio çalışma 20" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/21.jpg" alt="Zenno Design Studio çalışma 21" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/22.jpg" alt="Zenno Design Studio çalışma 22" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/23.jpg" alt="Zenno Design Studio çalışma 23" loading="lazy"></figure>
+      <figure class="media video">
+        <video src="Studio/32.mp4" controls preload="metadata" aria-label="Zenno Design Studio video 32"></video>
+      </figure>
+      <figure class="media"><img src="Studio/25.jpg" alt="Zenno Design Studio çalışma 25" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/26.jpg" alt="Zenno Design Studio çalışma 26" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/27.jpg" alt="Zenno Design Studio çalışma 27" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/28.jpg" alt="Zenno Design Studio çalışma 28" loading="lazy"></figure>
+      <figure class="media video">
+        <video src="Studio/33.mp4" controls preload="metadata" aria-label="Zenno Design Studio video 33"></video>
+      </figure>
+      <figure class="media"><img src="Studio/30.jpg" alt="Zenno Design Studio çalışma 30" loading="lazy"></figure>
+      <figure class="media"><img src="Studio/31.jpg" alt="Zenno Design Studio çalışma 31" loading="lazy"></figure>
+      <figure class="media video">
+        <video src="Studio/34.mp4" controls preload="metadata" aria-label="Zenno Design Studio video 34"></video>
+      </figure>
+      <figure class="media"><img src="Studio/35.jpg" alt="Zenno Design Studio çalışma 35" loading="lazy"></figure>
+    </section>
+  </main>
+
+  <footer>
+    <span>Zenno Design Studio</span>
+    <span>Visual archive · 2026</span>
+  </footer>
+</body>
+</html>
