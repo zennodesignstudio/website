@@ -189,6 +189,39 @@ html:not(.js) .ara { display: none; }
 .bolum { padding: var(--ara) var(--kenar); }
 .bolum-ust { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; margin-bottom: clamp(40px, 6vw, 96px); }
 
+/* Animasyonlar */
+.animasyon { --sahne: min(calc(100svh - var(--ust) - 48px), 54vw); display: grid; grid-template-columns: var(--sahne) 1fr; gap: clamp(32px, 5vw, 96px); padding: 24px var(--kenar); background: var(--kahve); color: var(--krem); }
+.sahne { position: relative; overflow: hidden; height: var(--sahne); }
+.kare { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .6s, visibility 0s .6s; }
+.kare.acik { opacity: 1; visibility: visible; transition: opacity .6s; }
+.kare::before { content: ""; position: absolute; inset: -40px; background: var(--kapak) center / cover; filter: blur(28px) brightness(.45); }
+.kare video { position: relative; width: 100%; height: 100%; object-fit: contain; cursor: pointer; }
+.animasyon-yan { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; min-width: 0; }
+.animasyon h2 { margin-left: -.03em; font-size: min(5.6vw, 13svh, 6.5rem); }
+.animasyon ol { padding: 0; list-style: none; }
+.animasyon li button { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; width: 100%; padding: clamp(8px, 1.7svh, 20px) 0; border: 0; border-bottom: 1px solid rgb(247 235 221 / .28); background: none; text-align: left; cursor: pointer; }
+.animasyon li strong { font: 400 clamp(1.5rem, min(2.5vw, 4.6svh), 2.75rem)/1.15 var(--baslik); letter-spacing: -.02em; opacity: .62; transition: opacity .3s; }
+.animasyon li span { font-size: 1rem; opacity: 0; transition: opacity .3s; }
+.animasyon li button:is(:hover, [aria-current]) strong, .animasyon li [aria-current] span { opacity: 1; }
+.animasyon li i { position: absolute; inset: auto 0 -1px; height: 3px; background: #D08A60; transform: scaleX(0); transform-origin: 0 50%; transition: transform .28s linear; }
+.animasyon-alt { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.animasyon-alt :is(button, a) { min-height: 44px; padding: 8px 0; border: 0; background: none; font-size: 1rem; line-height: 28px; text-decoration: underline 1px; text-underline-offset: 8px; cursor: pointer; }
+.animasyon-alt :is(button, a):hover { text-decoration-thickness: 2px; }
+.animasyon-alt button { min-width: 5.2em; text-align: left; }
+.animasyon-alt a { margin-left: auto; }
+.animasyon :focus-visible { outline-color: var(--krem); }
+@media (max-width: 1100px) {
+  .animasyon li span { display: none; }
+  .animasyon h2 { font-size: min(5.1vw, 13svh); }
+}
+@media (max-width: 800px), (max-aspect-ratio: 1/1) {
+  .animasyon { --sahne: 100vw; display: flex; flex-direction: column; gap: 24px; padding: 0 0 40px; }
+  .sahne { height: auto; aspect-ratio: 1; }
+  .animasyon-yan { padding: 0 var(--kenar); }
+  .animasyon h2 { font-size: clamp(2.75rem, 13vw, 6rem); }
+  .animasyon li button { min-height: 52px; }
+}
+
 /* Projeler */
 .projeler { padding: clamp(20px, 2.4vw, 36px) var(--kenar) var(--ara); border-top: 1px solid var(--cizgi); }
 .arac { display: flex; justify-content: space-between; gap: 24px; margin-bottom: clamp(16px, 2vw, 28px); }
