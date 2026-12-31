@@ -124,7 +124,22 @@ html:not(.js) .ara { display: none; }
 .satir { display: block; overflow: clip; overflow-clip-margin: .3em; }
 .satir > span { display: block; }
 .halka { display: inline-block; width: .38em; height: .38em; margin-left: .03em; border: .082em solid; border-radius: 50%; vertical-align: .44em; }
-.giris-alt { display: flex; flex-wrap: wrap; gap: 4px 48px; }
+.giris-son { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+.giris-alt { display: flex; flex-direction: column; align-items: flex-start; }
+.asagi { flex: none; display: grid; justify-items: center; gap: 10px; font-size: 1rem; line-height: 1.3; text-decoration: none; }
+.asagi span { display: grid; place-items: center; width: 52px; height: 52px; overflow: hidden; border: 1px solid; border-radius: 50%; transition: background-color .3s, color .3s; }
+.asagi:hover span { background: var(--kahve); border-color: var(--kahve); color: var(--krem); }
+.asagi svg { width: 24px; height: 24px; }
+@media (max-height: 720px) and (min-width: 801px) {
+  .giris-yazi { gap: 16px; }
+}
+@media (max-height: 620px) and (min-width: 801px) {
+  .asagi { display: flex; align-items: center; }
+  .asagi span { width: 44px; height: 44px; }
+}
+@media (max-height: 620px) and (min-width: 1200px) {
+  .giris-alt { flex-direction: row; gap: 4px 40px; }
+}
 .giris-alt a { padding: 8px 0; font-size: 1rem; text-underline-offset: 8px; text-decoration-thickness: 1.5px; }
 .giris-alt .giris-proje { text-decoration: none; }
 .giris-alt a:hover { text-decoration: underline 2px; }
@@ -145,9 +160,11 @@ html:not(.js) .ara { display: none; }
   .satir:nth-of-type(3) > span { animation-delay: .27s; }
   .satir:nth-of-type(4) > span { animation-delay: .39s; }
   .halka { animation: otur .7s 1.15s var(--yumusak) both; }
+  .asagi svg { animation: in 2.2s var(--yumusak) infinite; }
 }
 @keyframes ac { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
 @keyframes yuksel { from { transform: translateY(60%); opacity: 0; } }
+@keyframes in { 0% { transform: translateY(-42px); } 28%, 72% { transform: none; } 100% { transform: translateY(42px); } }
 @keyframes otur { from { transform: translateY(1.1em) scale(.4); opacity: 0; } }
 
 /* Bölümler */
@@ -260,13 +277,6 @@ form [aria-invalid="true"] { border-bottom-color: #9c2f1c; }
 .cagri .dugme-cizgi { background: transparent; color: var(--kahve); }
 .cagri .dugme-cizgi:hover { background: var(--kahve); border-color: var(--kahve); color: var(--krem); }
 form :is(input, textarea) { scroll-margin-block: 160px; }
-.takip { margin-top: clamp(40px, 5vw, 72px); }
-.takip h3 { margin-bottom: 16px; }
-.takip a { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; }
-.takip a:hover { text-decoration: underline; text-underline-offset: 6px; }
-.takip span { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid; border-radius: 50%; transition: background-color .3s, color .3s; }
-.takip a:hover span { background: var(--kahve); border-color: var(--kahve); color: var(--krem); }
-.takip svg { width: 24px; height: 24px; }
 
 /* Sitede arama */
 .arama { width: 100%; max-width: none; max-height: 100dvh; margin: 0; padding: 0; border: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--kagit); color: var(--kahve); }
@@ -299,6 +309,12 @@ form :is(input, textarea) { scroll-margin-block: 160px; }
 .alt-ust ul a { display: inline-block; padding: 5px 0; text-decoration: none; }
 .alt-ust ul a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .alt-ust div { display: flex; flex-wrap: wrap; gap: 32px clamp(40px, 6vw, 112px); }
+.takip { margin-top: 36px; }
+.takip a { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; }
+.takip a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.takip span { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--krem); border-radius: 50%; transition: background-color .3s, color .3s; }
+.takip a:hover span { background: var(--krem); color: var(--kahve); }
+.takip svg { width: 24px; height: 24px; }
 .alt > p { margin-top: clamp(48px, 7vw, 112px); font-size: 1rem; }
 
 @media (max-width: 800px) {
