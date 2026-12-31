@@ -390,6 +390,62 @@ form :is(input, textarea) { scroll-margin-block: 160px; }
 .proje dd { margin: 0; }
 .proje dt { color: var(--zeytin); }
 .proje-kapak { align-self: start; position: sticky; top: var(--ust); }
+.tur-git { display: inline-block; margin-top: 28px; padding: 8px 0; text-underline-offset: 8px; text-decoration-thickness: 1.5px; }
+.tur-git:hover { text-decoration-thickness: 2.5px; }
+
+/* 360 tur */
+.tur { display: grid; grid-template-columns: 1fr clamp(230px, 21vw, 360px); gap: clamp(24px, 3.4vw, 64px); height: calc(100svh - var(--ust)); min-height: 440px; margin-top: clamp(40px, 6vw, 96px); padding: 24px var(--kenar); background: var(--kahve); color: var(--krem); }
+.tur-yan { display: flex; flex-direction: column; min-width: 0; }
+.tur h2 { margin: 0 0 16px -.03em; font-size: min(5vw, 11svh, 5.5rem); }
+.tur-sahne { position: relative; min-height: 0; overflow: hidden; }
+.tur-sahne > img, .tur canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tur-sahne > img { object-fit: cover; }
+.tur canvas { opacity: 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; transition: opacity .5s; }
+.tur.hazir canvas { opacity: 1; }
+.tur canvas:active { cursor: grabbing; }
+.tur canvas:focus-visible { outline-offset: -3px; }
+.tur-isaret { position: absolute; top: -32px; left: -32px; display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.tur-isaret i { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--kahve); transition: transform .3s var(--yumusak); }
+.tur-isaret i::after { content: ""; width: 26px; height: 26px; border: 5.5px solid var(--krem); border-radius: 50%; }
+.tur-isaret:hover i { transform: scale(1.18); }
+.tur-noktalar { margin-top: auto; border-top: 1px solid rgb(247 235 221 / .28); }
+.tur-yan button { min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.tur-noktalar button { display: block; width: 100%; padding: clamp(8px, 1.7svh, 18px) 0; border-bottom: 1px solid rgb(247 235 221 / .28); font: 400 clamp(1.375rem, 1.8vw, 2rem)/1.15 var(--baslik); letter-spacing: -.02em; text-align: left; color: rgb(247 235 221 / .66); transition: color .3s; }
+.tur-noktalar button:is(:hover, [aria-pressed="true"]) { color: var(--krem); }
+.tur-noktalar button[aria-pressed="true"] { box-shadow: inset 0 -3px #D08A60; }
+.tur-arac { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.tur-arac button { font-size: 1rem; }
+.tur-arac button:not(:last-child) { border: 1px solid; border-radius: 50%; font-size: 1.375rem; line-height: 1; }
+.tur-arac button:last-child { margin-left: auto; text-decoration: underline 1px; text-underline-offset: 8px; }
+.tur-arac button:last-child:hover { text-decoration-thickness: 2px; }
+.tur :focus-visible { outline-color: var(--krem); }
+.tur.tam { position: fixed; z-index: 70; inset: 0; height: 100dvh; min-height: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+.tur.tam .tur-sahne { flex: 1; height: auto; }
+.tur.tam .tur-yan { flex-direction: row; align-items: center; gap: 24px; padding: 8px var(--kenar) max(8px, env(safe-area-inset-bottom)); }
+.tur.tam :is(h2, h2 + p) { display: none; }
+.tur.tam .tur-noktalar { display: flex; gap: 24px; margin: 0 auto 0 0; border: 0; }
+.tur.tam .tur-noktalar button { width: auto; padding: 6px 0; border: 0; font-size: 1.25rem; }
+.tur.tam .tur-arac { margin: 0; }
+.tur.tam canvas { touch-action: none; }
+.tur-acik { overflow: hidden; }
+.tur-acik .kaydir { visibility: hidden; }
+.tur.duz .tur-sahne { overflow-x: auto; }
+.tur.duz .tur-sahne > img { position: static; width: auto; max-width: none; }
+.tur.duz :is(canvas, .tur-isaret, .tur-noktalar, .tur-arac) { display: none; }
+.tur + .galeri { padding-top: clamp(40px, 6vw, 96px); }
+@media (max-width: 800px), (max-aspect-ratio: 1/1) {
+  .tur { display: flex; flex-direction: column; height: auto; min-height: 0; padding: 0 0 32px; }
+  .tur h2 { margin-bottom: 8px; font-size: clamp(2.75rem, 13vw, 6rem); }
+  .tur-yan { padding: 0 var(--kenar); }
+  .tur-noktalar { margin-top: 20px; }
+  .tur-sahne { height: min(120vw, 70svh); }
+  .tur.tam { height: 100dvh; padding: 0; }
+  .tur.tam .tur-yan { flex-wrap: wrap; gap: 4px 16px; padding-inline: 16px; }
+  .tur.tam .tur-noktalar { gap: 16px; }
+  .tur.tam .tur-arac { flex: 1; }
+  .tur.tam .tur-noktalar button { font-size: 1.125rem; }
+}
+
 .gorsel-dugme { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 .gorsel-dugme img { width: 100%; height: auto; }
 .gorsel-dugme:focus-visible { outline-offset: -3px; }
