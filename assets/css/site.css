@@ -244,12 +244,11 @@ html:not(.js) .ara { display: none; }
 /* Fikirden Mekâna: logodaki halka her adımda biraz daha dolar */
 .surec { background: var(--kahve); color: var(--krem); }
 .surec ol { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: clamp(48px, 6vw, 96px); padding: 0; list-style: none; }
-.surec li { --dolu: 0%; position: relative; padding: 64px clamp(20px, 2.6vw, 48px) 0 0; }
-.surec li:nth-child(2) { --dolu: 36%; }
-.surec li:nth-child(3) { --dolu: 64%; }
-.surec li:nth-child(4) { --dolu: 100%; padding-right: 0; }
-.surec li::before { content: ""; position: absolute; top: 0; left: 0; width: 36px; height: 36px; border: 5px solid; border-radius: 50%; background: linear-gradient(to top, currentColor var(--dolu), transparent var(--dolu)) border-box; }
-.surec li:not(:last-child)::after { content: ""; position: absolute; top: 17px; left: 48px; right: 12px; height: 1.5px; background: currentColor; }
+.surec li { position: relative; padding: 88px clamp(20px, 2.6vw, 48px) 0 0; }
+.surec li:nth-child(4) { padding-right: 0; }
+.surec svg { position: absolute; top: 0; left: 0; width: 60px; height: 60px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.surec .v { stroke: #D08A60; }
+.surec li:not(:last-child)::after { content: ""; position: absolute; top: 30px; left: 76px; right: 16px; height: 1.5px; background: currentColor; }
 .surec h3 { font-size: clamp(1.5rem, 1.1rem + .9vw, 2.125rem); }
 .surec p { margin-top: 12px; max-width: 24em; text-wrap: pretty; }
 
@@ -266,9 +265,10 @@ html:not(.js) .ara { display: none; }
 
 @media (max-width: 1000px) {
   .surec ol { grid-template-columns: 1fr; }
-  .surec li, .surec li:nth-child(4) { padding: 0 0 44px 60px; }
-  .surec li:last-child { padding-bottom: 0; }
-  .surec li:not(:last-child)::after { top: 48px; bottom: 12px; left: 17px; right: auto; width: 1.5px; height: auto; }
+  .surec li, .surec li:nth-child(4) { min-height: 116px; padding: 0 0 44px 72px; }
+  .surec li:last-child { min-height: 0; padding-bottom: 0; }
+  .surec svg { width: 48px; height: 48px; }
+  .surec li:not(:last-child)::after { top: 60px; bottom: 12px; left: 24px; right: auto; width: 1.5px; height: auto; }
   .surec h3 { padding-top: 3px; }
   .sorular { grid-template-columns: 1fr; }
 }
