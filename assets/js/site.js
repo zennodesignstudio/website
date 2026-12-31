@@ -197,7 +197,7 @@
         ...topla(".surec li", yazi($("#surec-baslik", d)), "h3"),
         ...topla(".sorular details", y("Soru", "Question"), "summary"),
         ...[...d.querySelectorAll(".hakkimizda h3")].map((h) => kayit(yazi($("#hakkimizda-baslik", d)), yazi(h), yazi(h.nextElementSibling), `${yol}#hakkimizda`)),
-        kayit(y("İletişim", "Contact"), yazi($("#iletisim-baslik", d)), [...d.querySelectorAll("#iletisim address p, .cagri a, .takip h3, .takip a")].map((e) => e.getAttribute("aria-label") || yazi(e)).join(", "), `${yol}#iletisim`)
+        kayit(y("İletişim", "Contact"), yazi($("#iletisim-baslik", d)), [...d.querySelectorAll("#iletisim address p, .cagri a, .takip h2, .takip a")].map((e) => e.getAttribute("aria-label") || yazi(e)).join(", "), `${yol}#iletisim`)
       ];
     };
 
