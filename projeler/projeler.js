@@ -23,7 +23,27 @@ window.PROJELER = [
       { "dosya": "projeler/bone-monte/08.webp", "kucuk": "projeler/bone-monte/08-k.webp", "aciklama": "Duvar boyunca uzanan oturma alanı", "en": 1800, "boy": 1800 },
       { "dosya": "projeler/bone-monte/09.webp", "kucuk": "projeler/bone-monte/09-k.webp", "aciklama": "Duvar resminin önündeki masalar", "en": 1800, "boy": 1800 },
       { "dosya": "projeler/bone-monte/10.webp", "kucuk": "projeler/bone-monte/10-k.webp", "aciklama": "Oturma köşesinin yakın görünümü", "en": 1800, "boy": 1800 }
-    ]
+    ],
+    "en": {
+      "altbaslik": "Café and Patisserie Design",
+      "metin": [
+        "A design that turns a coffee break into a spatial experience.",
+        "At Bone - Monte, we set out to create a warm, memorable atmosphere that makes itself felt from the first step inside. We treated light not merely as a source of illumination but as the main idea that defines the identity of the space.",
+        "We thought of the display, service and seating areas as parts of a single whole. The rhythm that begins on the façade continues inside, forming an unbroken language that runs from the street to the table."
+      ],
+      "gorseller": [
+        "Central counter and service counter beneath globe lamps",
+        "Front view of the façade with its arched windows",
+        "Close view of the façade from the street",
+        "Central counter and arched windows",
+        "Round tables and the central counter",
+        "Seating area by the arched window",
+        "Coffee counter and central counter",
+        "Seating area running along the wall",
+        "Tables in front of the mural",
+        "Close view of the seating corner"
+      ]
+    }
   },
   {
     "kod": "st-konut",
@@ -48,7 +68,27 @@ window.PROJELER = [
       { "dosya": "projeler/st-konut/08.webp", "kucuk": "projeler/st-konut/08-k.webp", "aciklama": "Banyoda duvar çerçeveleri ve tablo", "en": 1440, "boy": 1800 },
       { "dosya": "projeler/st-konut/09.webp", "kucuk": "projeler/st-konut/09-k.webp", "aciklama": "Klozet ve duvar aydınlatması", "en": 1440, "boy": 1800 },
       { "dosya": "projeler/st-konut/10.webp", "kucuk": "projeler/st-konut/10-k.webp", "aciklama": "Lavabonun yakın görünümü", "en": 1440, "boy": 1800 }
-    ]
+    ],
+    "en": {
+      "altbaslik": "Kitchen and Bathroom Design",
+      "metin": [
+        "Two different moods within the same home.",
+        "At ST Konut, we approached each space through its own character. We conceived the kitchen as a gathering place that comes alive with daylight and invites people to spend time together. In the bathroom, we chose a bolder, more introverted and theatrical atmosphere.",
+        "Interpreting classical traces with a contemporary eye, this approach brings two distinct spaces together in a shared design language."
+      ],
+      "gorseller": [
+        "Kitchen island and arched window",
+        "Kitchen island and arched shelving niche",
+        "Kitchen counter in front of the arched window",
+        "Kitchen island seen from above",
+        "Washbasin with round mirror",
+        "Shower enclosure and washbasin",
+        "The bathroom seen from the entrance",
+        "Wall mouldings and painting in the bathroom",
+        "Toilet and wall lighting",
+        "Close view of the washbasin"
+      ]
+    }
   },
   {
     "kod": "ekmira-firin",
@@ -63,12 +103,12 @@ window.PROJELER = [
       "Geleneksel lezzetlerin sergilendiği, modern tasarımın ise deneyime dönüştüğü bir buluşma noktası…"
     ],
     "galeri": [
+      { "dosya": "projeler/ekmira-firin/06.webp", "kucuk": "projeler/ekmira-firin/06-k.webp", "aciklama": "Orta banko ve duvar rafları", "en": 1800, "boy": 1800 },
       { "dosya": "projeler/ekmira-firin/01.webp", "kucuk": "projeler/ekmira-firin/01-k.webp", "aciklama": "Köşe cephenin akşam görünümü", "en": 1800, "boy": 1800 },
       { "dosya": "projeler/ekmira-firin/02.webp", "kucuk": "projeler/ekmira-firin/02-k.webp", "aciklama": "Cephenin gündüz karşıdan görünümü", "en": 1800, "boy": 1800 },
       { "dosya": "projeler/ekmira-firin/03.webp", "kucuk": "projeler/ekmira-firin/03-k.webp", "aciklama": "Köşe cephenin gündüz görünümü", "en": 1800, "boy": 1800 },
       { "dosya": "projeler/ekmira-firin/04.webp", "kucuk": "projeler/ekmira-firin/04-k.webp", "aciklama": "Cephenin akşam karşıdan görünümü", "en": 1800, "boy": 1800 },
       { "dosya": "projeler/ekmira-firin/05.webp", "kucuk": "projeler/ekmira-firin/05-k.webp", "aciklama": "Orta banko ve pencere tarafı", "en": 1800, "boy": 1800 },
-      { "dosya": "projeler/ekmira-firin/06.webp", "kucuk": "projeler/ekmira-firin/06-k.webp", "aciklama": "Orta banko ve duvar rafları", "en": 1800, "boy": 1800 },
       { "dosya": "projeler/ekmira-firin/07.webp", "kucuk": "projeler/ekmira-firin/07-k.webp", "aciklama": "Satış tezgâhının karşıdan görünümü", "en": 1800, "boy": 1800 },
       { "dosya": "projeler/ekmira-firin/08.webp", "kucuk": "projeler/ekmira-firin/08-k.webp", "aciklama": "Orta banko ve kemerli nişler", "en": 1800, "boy": 1800 },
       { "dosya": "projeler/ekmira-firin/09.webp", "kucuk": "projeler/ekmira-firin/09-k.webp", "aciklama": "Orta banko ve pencere önü rafları", "en": 1800, "boy": 1800 },
@@ -76,7 +116,30 @@ window.PROJELER = [
       { "dosya": "projeler/ekmira-firin/11.webp", "kucuk": "projeler/ekmira-firin/11-k.webp", "aciklama": "Tezgâh boyunca vitrinler", "en": 1800, "boy": 1800 },
       { "dosya": "projeler/ekmira-firin/12.webp", "kucuk": "projeler/ekmira-firin/12-k.webp", "aciklama": "Tezgâhlar arasındaki geçiş", "en": 1800, "boy": 1800 },
       { "dosya": "projeler/ekmira-firin/13.webp", "kucuk": "projeler/ekmira-firin/13-k.webp", "aciklama": "Pencere önündeki raflar", "en": 1800, "boy": 1800 }
-    ]
+    ],
+    "en": {
+      "altbaslik": "Interior Design",
+      "metin": [
+        "A space that carries a character of its own in every detail.",
+        "In the Ekmira Fırın project, we reinterpreted the warmth of bakery culture through the clean lines of modern architecture. The sophisticated touch of olive green, the natural unity of earth tones and the distinctive lighting design that stands out on the ceiling give the space its identity.",
+        "A meeting point where traditional flavours are on display and modern design becomes an experience…"
+      ],
+      "gorseller": [
+        "Central counter and wall shelves",
+        "Corner façade in the evening",
+        "Front view of the façade by day",
+        "Corner façade by day",
+        "Front view of the façade in the evening",
+        "Central counter and the window side",
+        "Front view of the sales counter",
+        "Central counter and arched niches",
+        "Central counter and shelves by the window",
+        "Sales counter",
+        "Display cases along the counter",
+        "Passage between the counters",
+        "Shelves in front of the window"
+      ]
+    }
   },
   {
     "kod": "ns-konut",
@@ -99,7 +162,25 @@ window.PROJELER = [
       { "dosya": "projeler/ns-konut/06.webp", "kucuk": "projeler/ns-konut/06-k.webp", "aciklama": "Manzaralı pencere ve lavabo tezgâhı", "en": 1800, "boy": 1800 },
       { "dosya": "projeler/ns-konut/07.webp", "kucuk": "projeler/ns-konut/07-k.webp", "aciklama": "Duş ve lavabo tezgâhı", "en": 1800, "boy": 1800 },
       { "dosya": "projeler/ns-konut/08.webp", "kucuk": "projeler/ns-konut/08-k.webp", "aciklama": "Duş bölmesi ve banyo girişi", "en": 1800, "boy": 1800 }
-    ]
+    ],
+    "en": {
+      "altbaslik": "Bedroom and Bathroom Design",
+      "metin": [
+        "A living space designed for stepping away from the pace of the day and returning to yourself.",
+        "At NŞ Konut, we treated the bedroom and bathroom as two chapters of the same story. With soft transitions and layered light, we created a calm atmosphere that brings the feeling of rest to the fore.",
+        "Each space has a strong character of its own. What brings them together is the same warmth and the same care for detail."
+      ],
+      "gorseller": [
+        "Front view of the bedroom",
+        "Television wall in the bedroom",
+        "Passage from the bedroom to the dressing area",
+        "Close view of the bedside table and bed",
+        "Vanity corner with a wavy mirror",
+        "Window with a view and washbasin counter",
+        "Shower and washbasin counter",
+        "Shower enclosure and bathroom entrance"
+      ]
+    }
   },
   {
     "kod": "kovan-firin",
@@ -126,7 +207,29 @@ window.PROJELER = [
       { "dosya": "projeler/kovan-firin/08.webp", "kucuk": "projeler/kovan-firin/08-k.webp", "aciklama": "Pasta vitrini tarafı", "en": 1800, "boy": 1800 },
       { "dosya": "projeler/kovan-firin/09.webp", "kucuk": "projeler/kovan-firin/09-k.webp", "aciklama": "Kasa ve ekmek tezgâhı", "en": 1800, "boy": 1800 },
       { "dosya": "projeler/kovan-firin/10.webp", "kucuk": "projeler/kovan-firin/10-k.webp", "aciklama": "Mekânın üstten geniş açılı görünümü", "en": 1800, "boy": 1800 }
-    ]
+    ],
+    "en": {
+      "altbaslik": "Interior Design",
+      "metin": [
+        "In the Kovan Fırın project, we brought together the warm, sincere atmosphere of traditional bakery culture and the clean, elegant lines of contemporary architecture. Warmth, harmony of materials and the unity between details were at the forefront of the design language.",
+        "The cream and off-white tones chosen for the interior give the space a bright, airy character, while natural wood surfaces and honey-toned brown ceramics add warmth and depth. Light marble details, dark metal profiles and glass surfaces balance this warm palette and create a modern look.",
+        "The softly shaped display counter in light sage tones, placed at the centre, forms the focal point of the space, while the product display areas and shelving systems were designed to support both function and visual unity. Geometric ceiling details, wood flooring and arched surfaces give the space a distinctive architectural identity.",
+        "On the façade, the material and colour approach of the interior was carried through to achieve a cohesive brand perception. Lighting decisions and window arrangements create an inviting atmosphere at different times of the day.",
+        "Kovan Fırın reflects a distinctive design approach that unites the warmth of the traditional bakery with modern design, treating material, light and spatial detail as a whole."
+      ],
+      "gorseller": [
+        "Central display counter and sales counter",
+        "The façade by day",
+        "The façade in the evening",
+        "Central counter and corner counter",
+        "Sales counter and till",
+        "Central counter and drinks fridge",
+        "Central counter and cake display",
+        "The cake display side",
+        "Till and bread counter",
+        "Wide-angle view of the space from above"
+      ]
+    }
   },
   {
     "kod": "basak-firin",
@@ -149,7 +252,25 @@ window.PROJELER = [
       { "dosya": "projeler/basak-firin/05.webp", "kucuk": "projeler/basak-firin/05-k.webp", "aciklama": "Ekmek tezgâhının karşıdan görünümü", "en": 1800, "boy": 1800 },
       { "dosya": "projeler/basak-firin/06.webp", "kucuk": "projeler/basak-firin/06-k.webp", "aciklama": "İçecek dolabı ve raflar", "en": 1800, "boy": 1800 },
       { "dosya": "projeler/basak-firin/07.webp", "kucuk": "projeler/basak-firin/07-k.webp", "aciklama": "Kolon çevresindeki raflar ve orta banko", "en": 1800, "boy": 1800 }
-    ]
+    ],
+    "en": {
+      "altbaslik": "Interior Design",
+      "metin": [
+        "What makes a space special is not only the whole, but the relationship each detail builds with the others.",
+        "In the interior design of Başak Fırın, we created a strong visual unity by bringing earth tones together with different textures and surfaces. Curved display units, rhythmic ceiling details, custom-designed shelves and carefully placed lighting shape the character of the space.",
+        "We created an interior where products come to the fore, circulation is comfortable and every area fulfils its function with an aesthetic approach.",
+        "A space where every detail becomes a design decision…"
+      ],
+      "gorseller": [
+        "The façade at night",
+        "The façade by day",
+        "Central counter and sales counter",
+        "Bread counter and arched passage",
+        "Front view of the bread counter",
+        "Drinks fridge and shelves",
+        "Shelves around the column and the central counter"
+      ]
+    }
   },
   {
     "kod": "ss-konut",
@@ -167,6 +288,19 @@ window.PROJELER = [
       { "dosya": "projeler/ss-konut/01.webp", "kucuk": "projeler/ss-konut/01-k.webp", "aciklama": "Lavabo ve aynanın karşıdan görünümü", "en": 1200, "boy": 1800 },
       { "dosya": "projeler/ss-konut/02.webp", "kucuk": "projeler/ss-konut/02-k.webp", "aciklama": "Küvet ve duş bölmesi", "en": 1200, "boy": 1800 },
       { "dosya": "projeler/ss-konut/03.webp", "kucuk": "projeler/ss-konut/03-k.webp", "aciklama": "Lavabonun yakın görünümü", "en": 1200, "boy": 1800 }
-    ]
+    ],
+    "en": {
+      "altbaslik": "Bathroom Design",
+      "metin": [
+        "A space where simplicity is not a reduction but a design decision.",
+        "In the bathroom of SŞ Konut, we aimed to turn the daily routine into a moment of calm. With an orderly, balanced composition that is easy on the eye, we brought out the quiet nature of the space itself.",
+        "We did not separate function from aesthetics. Every detail makes the space easier to use while preserving the calm of the whole."
+      ],
+      "gorseller": [
+        "Front view of the washbasin and mirror",
+        "Bathtub and shower enclosure",
+        "Close view of the washbasin"
+      ]
+    }
   }
 ];

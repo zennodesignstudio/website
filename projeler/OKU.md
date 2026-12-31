@@ -13,6 +13,7 @@ Yeni proje için görselleri `projeler/<kod>/` klasörüne koyun ve listeye şu 
 | `yer`, `yil` | Konum ve yıl. Boş kalırsa sitede görünmez |
 | `metin` | Paragraf listesi. İlk paragraf büyük yazılır |
 | `galeri` | Görsel listesi. İlk görsel kapaktır |
+| `en` | İngilizce sayfa için `altbaslik`, `metin` ve `gorseller` (görsel açıklamaları, `galeri` ile aynı sırada). Yoksa Türkçesi görünür |
 
 Her görselde `dosya` (uzun kenarı 1800 piksel), `kucuk` (900 piksel), `aciklama`, `en` ve `boy` bulunur.
 
