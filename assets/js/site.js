@@ -1,10 +1,15 @@
 (() => {
   "use strict";
 
+  /* Sayfanın dili. İngilizce sayfalar en/ klasöründedir */
+  const EN = document.documentElement.lang === "en";
+  const KOK = EN ? "../" : "";
+  const y = (tr, en) => (EN ? en : tr);
+  const TUR = { Konut: "Residential", Ticari: "Commercial", Konsept: "Concept" };
+  const tur = (k) => (EN && TUR[k]) || k;
+
   const govde = document.body;
   const $ = (s, k = document) => k.querySelector(s);
-  const sakin = matchMedia("(prefers-reduced-motion: reduce)");
-
   /* Üst alan ve mobil menü */
   const ust = $(".ust");
   const dugme = $(".menu-dugme");
@@ -13,7 +18,7 @@
   function menu(acik) {
     govde.classList.toggle("menu-acik", acik);
     dugme.setAttribute("aria-expanded", String(acik));
-    dugme.textContent = acik ? "Kapat" : "Menü";
+    dugme.textContent = acik ? y("Kapat", "Close") : y("Menü", "Menu");
     geriKalan.forEach((e) => { e.inert = acik; });
   }
   dugme.addEventListener("click", () => menu(dugme.getAttribute("aria-expanded") !== "true"));
@@ -43,18 +48,8 @@
   addEventListener("scroll", iste, { passive: true });
   addEventListener("resize", iste);
 
-  /* Hakkımızda: logo cephenin arkasından yükselir */
-  const cephe = $(".cephe");
-  if (cephe && !sakin.matches && "IntersectionObserver" in window) {
-    document.documentElement.classList.add("hareketli");
-    const gozcu = new IntersectionObserver(([g]) => {
-      if (g.isIntersecting) { cephe.classList.add("gorundu"); gozcu.disconnect(); }
-    }, { threshold: 0.35 });
-    gozcu.observe(cephe);
-  }
-
   /* Projeler */
-  const liste = window.PROJELER || [];
+  const liste = (window.PROJELER || []).map((p) => (EN && p.en ? { ...p, ...p.en, galeri: p.galeri.map((g, i) => ({ ...g, aciklama: p.en.gorseller[i] || "" })) } : p));
   const KATEGORILER = ["Konut", "Ticari", "Konsept"];
   const oge = (ad, ozellik = {}, ...cocuk) => {
     const e = Object.assign(document.createElement(ad), ozellik);
@@ -64,7 +59,7 @@
   const gorsel = (g, sizes, ozellik = {}) => {
     const buyukEn = g.en, kucukEn = Math.round(g.en * 900 / Math.max(g.en, g.boy));
     return oge("img", { ...ozellik, alt: g.aciklama || "", width: g.en, height: g.boy, decoding: "async", sizes,
-      srcset: g.kucuk ? `${g.kucuk} ${kucukEn}w, ${g.dosya} ${buyukEn}w` : "", src: g.dosya });
+      srcset: g.kucuk ? `${KOK}${g.kucuk} ${kucukEn}w, ${KOK}${g.dosya} ${buyukEn}w` : "", src: KOK + g.dosya });
   };
   const baglanti = (p) => `proje.html?proje=${encodeURIComponent(p.kod)}`;
 
@@ -78,7 +73,7 @@
       const g = p.galeri[0], oran = Math.min(1, g.en / g.boy);
       const li = oge("li", {}, oge("a", { className: "kart", href: baglanti(p) },
         gorsel({ ...g, aciklama: "" }, boyut(oran), { loading: "lazy" }),
-        oge("div", { className: "kart-yazi" }, oge("h3", { textContent: p.ad }), oge("p", { textContent: p.kategori }))));
+        oge("div", { className: "kart-yazi" }, oge("h3", { textContent: p.ad }), oge("p", { textContent: tur(p.kategori) }))));
       li.style.setProperty("--oran", g.en / g.boy);
       return { p, li, oran };
     });
@@ -88,7 +83,7 @@
       suzgec.querySelectorAll("button").forEach((d) => d.setAttribute("aria-pressed", String(d.dataset.kategori === kategori)));
     };
     ["", ...KATEGORILER.filter((k) => liste.some((p) => p.kategori === k))].forEach((k) => {
-      const d = oge("button", { type: "button", textContent: k || "Tümü" });
+      const d = oge("button", { type: "button", textContent: k ? tur(k) : y("Tümü", "All") });
       d.dataset.kategori = k;
       d.addEventListener("click", () => goster(k));
       suzgec.append(d);
@@ -106,6 +101,7 @@
   /* Proje sayfası */
   const proje = $("#proje");
   if (proje) (() => {
+    document.querySelectorAll(".dil a").forEach((a) => { a.search = location.search; });
     const sira = liste.findIndex((p) => p.kod === new URLSearchParams(location.search).get("proje"));
     if (sira < 0) { $(".proje-yok").hidden = false; return; }
     const p = liste[sira];
@@ -114,13 +110,13 @@
     $('meta[name="description"]').content = `${p.ad}, ${p.altbaslik}. ${p.metin[0] || ""}`;
 
     const kunye = oge("dl");
-    [["Tür", p.kategori], ["Konum", p.yer], ["Yıl", p.yil], ["Görseller", "3D görselleştirme"]].forEach(([a, d]) => {
+    [[y("Tür", "Type"), tur(p.kategori)], [y("Konum", "Location"), p.yer], [y("Yıl", "Year"), p.yil], [y("Görseller", "Images"), y("3D görselleştirme", "3D visualisation")]].forEach(([a, d]) => {
       if (d) kunye.append(oge("dt", { textContent: a }), oge("dd", { textContent: d }));
     });
     const buton = (i, sizes, ozellik) => {
       const g = resimler[i];
       const d = oge("button", { type: "button", className: "gorsel-dugme" }, gorsel(g, sizes, ozellik));
-      d.setAttribute("aria-label", `Büyüt: ${g.aciklama}`);
+      d.setAttribute("aria-label", `${y("Büyüt", "Enlarge")}: ${g.aciklama}`);
       d.style.setProperty("--oran", g.en / g.boy);
       d.addEventListener("click", () => buyut(i, d));
       return d;
@@ -145,7 +141,7 @@
     if (resimler.length > 1) proje.append(galeri);
     if (liste.length > 1) {
       const n = liste[(sira + 1) % liste.length];
-      proje.append(oge("a", { className: "sonraki", href: baglanti(n) }, "Sonraki proje", oge("strong", { textContent: n.ad })));
+      proje.append(oge("a", { className: "sonraki", href: baglanti(n) }, y("Sonraki proje", "Next project"), oge("strong", { textContent: n.ad })));
     }
 
     const kutu = $(".buyutec");
@@ -154,7 +150,7 @@
     let simdi = 0, donus = null, basX = null;
     const git = (i) => {
       simdi = (i + resimler.length) % resimler.length;
-      resim.src = resimler[simdi].dosya;
+      resim.src = KOK + resimler[simdi].dosya;
       resim.alt = resimler[simdi].aciklama || "";
       sayac.textContent = `${simdi + 1} / ${resimler.length}`;
     };
@@ -179,9 +175,9 @@
   const form = $("#iletisim-formu");
   if (form) {
     const kural = {
-      ad: (v) => (v ? "" : "Adınızı yazın."),
-      eposta: (v) => (/^\S+@\S+\.\S+$/.test(v) ? "" : "Geçerli bir e-posta adresi yazın."),
-      mesaj: (v) => (v ? "" : "Mesajınızı yazın.")
+      ad: (v) => (v ? "" : y("Adınızı yazın.", "Enter your name.")),
+      eposta: (v) => (/^\S+@\S+\.\S+$/.test(v) ? "" : y("Geçerli bir e-posta adresi yazın.", "Enter a valid email address.")),
+      mesaj: (v) => (v ? "" : y("Mesajınızı yazın.", "Enter your message."))
     };
     const denetle = (ad) => {
       const alan = form.elements[ad];
@@ -199,9 +195,9 @@
       const yanlis = Object.keys(kural).filter((ad) => !denetle(ad));
       if (yanlis.length) { form.elements[yanlis[0]].focus(); return; }
       const d = Object.fromEntries(new FormData(form));
-      const konu = `Proje görüşmesi: ${d.ad.trim()}`;
-      const ileti = `${d.mesaj.trim()}\n\nAd soyad: ${d.ad.trim()}\nE-posta: ${d.eposta.trim()}${d.tur ? `\nProje türü: ${d.tur}` : ""}`;
-      $("#form-durum").textContent = "E-posta uygulamanız açılıyor. Açılmazsa zennodesignstudio@gmail.com adresine yazabilirsiniz.";
+      const konu = `${y("Proje görüşmesi", "Project enquiry")}: ${d.ad.trim()}`;
+      const ileti = `${d.mesaj.trim()}\n\n${y("Ad soyad", "Name")}: ${d.ad.trim()}\n${y("E-posta", "Email")}: ${d.eposta.trim()}${d.tur ? `\n${y("Proje türü", "Project type")}: ${d.tur}` : ""}`;
+      $("#form-durum").textContent = y("E-posta uygulamanız açılıyor. Açılmazsa zennodesignstudio@gmail.com adresine yazabilirsiniz.", "Your email app is opening. If it does not, write to zennodesignstudio@gmail.com.");
       location.href = `mailto:zennodesignstudio@gmail.com?subject=${encodeURIComponent(konu)}&body=${encodeURIComponent(ileti)}`;
     });
   }
