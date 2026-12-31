@@ -234,8 +234,10 @@ html:not(.js) .ara { display: none; }
 /* Hizmetler */
 :is(#hizmetler, .surec, .sorular) h2 { font-size: clamp(2.5rem, 1.6rem + 2.6vw, 4.75rem); }
 .hizmet-liste { border-bottom: 1px solid var(--cizgi); }
-.hizmet-liste li { display: grid; grid-template-columns: 1fr 1fr; gap: 12px clamp(24px, 4vw, 72px); align-items: baseline; padding: clamp(22px, 2.4vw, 38px) 0; border-top: 1px solid var(--cizgi); }
-.hizmet-liste h3 { font-size: clamp(1.5rem, 1.15rem + 1.35vw, 2.625rem); line-height: 1.05; }
+.hizmet-liste li { display: grid; grid-template-columns: 1fr 1fr; gap: 12px clamp(24px, 4vw, 72px); align-items: center; padding: clamp(22px, 2.4vw, 38px) 0; border-top: 1px solid var(--cizgi); }
+.hizmet-liste h3 { display: flex; align-items: center; gap: clamp(16px, 1.8vw, 28px); font-size: clamp(1.5rem, 1.15rem + 1.35vw, 2.625rem); line-height: 1.05; }
+.hizmet-liste svg { flex: none; width: clamp(44px, 2.2rem + 1.4vw, 60px); height: auto; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.hizmet-liste .v { stroke: var(--toprak); }
 .hizmet-liste p { max-width: 34em; text-wrap: pretty; }
 .hizmet-liste .kapsam { margin-top: 6px; color: var(--zeytin); }
 
