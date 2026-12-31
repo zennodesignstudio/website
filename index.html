@@ -10,6 +10,7 @@
   <link rel="preload" href="assets/fonts/josefin-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
   <script>document.documentElement.classList.add("js")</script>
+  <script src="projeler/projeler.js" defer></script>
   <script src="assets/js/site.js" defer></script>
   <link rel="canonical" href="https://zennodesignstudio.github.io/website/">
   <meta property="og:type" content="website">
@@ -29,13 +30,12 @@
   </defs></svg>
   <a class="atla" href="#icerik">İçeriğe geç</a>
   <header class="ust">
-    <a class="logo" href="#ana-sayfa" aria-label="Zenno Design Studio, ana sayfa"><svg viewBox="205 625 1589 510" fill="currentColor" aria-hidden="true"><use href="#l-zenn"/><use href="#l-o"/></svg></a>
-    <button class="menu-dugme" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menüyü aç"><span></span><span></span></button>
+    <a class="logo" href="#ana-sayfa" aria-label="Zenno Design Studio, ana sayfa"><svg viewBox="205 625 1589 692" fill="currentColor" aria-hidden="true"><use href="#l-zenn"/><use href="#l-o"/><use href="#l-ds"/></svg></a>
+    <button class="menu-dugme" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
     <nav class="menu" id="menu" aria-label="Ana menü">
       <ul>
-        <li><a href="#ana-sayfa">Ana Sayfa</a></li>
         <li><a href="#projeler">Projeler</a></li>
-        <li><a href="#studyo">Stüdyo</a></li>
+        <li><a href="#hakkimizda">Hakkımızda</a></li>
         <li><a href="#hizmetler">Hizmetler</a></li>
         <li><a href="#iletisim">İletişim</a></li>
       </ul>
@@ -43,73 +43,39 @@
   </header>
 
   <main id="icerik">
-    <section class="acilis" id="ana-sayfa">
-      <div class="sahne">
-        <div class="marka">
-          <svg viewBox="205 625 1589 692" fill="currentColor" aria-hidden="true"><g id="harfler"><use href="#l-zenn"/><use href="#l-ds"/></g><g id="halka"><use href="#l-o"/></g></svg>
-          <div class="marka-alt"><p>İç Mimarlık &amp; Mekân Tasarımı</p><p>İstanbul / Türkiye</p></div>
-        </div>
-        <div class="mekan">
-        <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs>
-            <linearGradient id="g-duvar" x2="0" y2="1"><stop stop-color="#4a372f"/><stop offset="1" stop-color="#6b4a3a"/></linearGradient>
-            <linearGradient id="g-zemin" x2="0" y2="1"><stop stop-color="#3b2e2a"/><stop offset=".35" stop-color="#2c2321"/><stop offset="1" stop-color="#241c1a"/></linearGradient>
-            <linearGradient id="g-nis" x2="0" y2="1"><stop stop-color="#c98459"/><stop offset="1" stop-color="#94573a"/></linearGradient>
-            <linearGradient id="g-kemer" x2="0" y2="1"><stop stop-color="#5b604c"/><stop offset="1" stop-color="#434737"/></linearGradient>
-            <linearGradient id="g-tezgah"><stop stop-color="#484c3b"/><stop offset=".4" stop-color="#767c63"/><stop offset="1" stop-color="#43473a"/></linearGradient>
-            <radialGradient id="g-kure" cx=".38" cy=".32" r=".8"><stop stop-color="#ead9c5"/><stop offset="1" stop-color="#a58a73"/></radialGradient>
-            <radialGradient id="g-yanan"><stop stop-color="#fffaf0"/><stop offset=".7" stop-color="#ffe8c4"/><stop offset="1" stop-color="#f6c98f"/></radialGradient>
-            <radialGradient id="g-hale"><stop offset=".2" stop-color="#ffcf92" stop-opacity=".42"/><stop offset="1" stop-color="#ffcf92" stop-opacity="0"/></radialGradient>
-          </defs>
-          <g class="cizgi"><path d="M0 690H1600M56 690L-1720 1000M180 690L-1300 1000M304 690L-880 1000M428 690L-460 1000M552 690L-40 1000M676 690L380 1000M800 690L800 1000M924 690L1220 1000M1048 690L1640 1000M1172 690L2060 1000M1296 690L2480 1000M1420 690L2900 1000M1544 690L3320 1000M0 722H1600M0 770H1600M0 842H1600M0 940H1600"/><path d="M640 690V460.0a160.0 160.0 0 0 1 320 0V690"/><path d="M170 690V450.0a120.0 120.0 0 0 1 240 0V690"/><path d="M1190 690V450.0a120.0 120.0 0 0 1 240 0V690"/><rect x="520" y="596" width="560" height="40" rx="20"/><path d="M560 636V706a36 36 0 0 0 36 36H1004a36 36 0 0 0 36-36V636"/><path d="M800 0V280"/><circle cx="800" cy="372" r="92"/><path d="M556 0V192"/><circle cx="556" cy="250" r="58"/><path d="M1044 0V192"/><circle cx="1044" cy="250" r="58"/><path d="M330 0V256"/><circle cx="330" cy="330" r="74"/><path d="M1270 0V256"/><circle cx="1270" cy="330" r="74"/><path d="M120 0V174"/><circle cx="120" cy="226" r="52"/><path d="M1480 0V174"/><circle cx="1480" cy="226" r="52"/></g>
-          <g class="hacim"><rect width="1600" height="1000" fill="url(#g-duvar)"/><rect y="690" width="1600" height="310" fill="url(#g-zemin)"/>
-            <path d="M56 690L-1720 1000M180 690L-1300 1000M304 690L-880 1000M428 690L-460 1000M552 690L-40 1000M676 690L380 1000M800 690L800 1000M924 690L1220 1000M1048 690L1640 1000M1172 690L2060 1000M1296 690L2480 1000M1420 690L2900 1000M1544 690L3320 1000M0 722H1600M0 770H1600M0 842H1600M0 940H1600" stroke="#f7ebdd" stroke-opacity=".09" stroke-width="2" fill="none"/><path d="M640 690V460.0a160.0 160.0 0 0 1 320 0V690" fill="url(#g-nis)"/><path d="M170 690V450.0a120.0 120.0 0 0 1 240 0V690" fill="url(#g-kemer)"/><path d="M1190 690V450.0a120.0 120.0 0 0 1 240 0V690" fill="url(#g-kemer)"/><path d="M800 0V280" stroke="#1f1816" stroke-width="3"/><circle cx="800" cy="372" r="92" fill="url(#g-kure)"/><path d="M556 0V192" stroke="#1f1816" stroke-width="3"/><circle cx="556" cy="250" r="58" fill="url(#g-kure)"/><path d="M1044 0V192" stroke="#1f1816" stroke-width="3"/><circle cx="1044" cy="250" r="58" fill="url(#g-kure)"/><path d="M330 0V256" stroke="#1f1816" stroke-width="3"/><circle cx="330" cy="330" r="74" fill="url(#g-kure)"/><path d="M1270 0V256" stroke="#1f1816" stroke-width="3"/><circle cx="1270" cy="330" r="74" fill="url(#g-kure)"/><path d="M120 0V174" stroke="#1f1816" stroke-width="3"/><circle cx="120" cy="226" r="52" fill="url(#g-kure)"/><path d="M1480 0V174" stroke="#1f1816" stroke-width="3"/><circle cx="1480" cy="226" r="52" fill="url(#g-kure)"/><ellipse cx="800" cy="744" rx="290" ry="16" fill="#1a1412" opacity=".55"/>
-            <path d="M560 630V706a36 36 0 0 0 36 36H1004a36 36 0 0 0 36-36V630" fill="url(#g-tezgah)"/><path d="M580 640V742M600 640V742M620 640V742M640 640V742M660 640V742M680 640V742M700 640V742M720 640V742M740 640V742M760 640V742M780 640V742M800 640V742M820 640V742M840 640V742M860 640V742M880 640V742M900 640V742M920 640V742M940 640V742M960 640V742M980 640V742M1000 640V742M1020 640V742" stroke="#2f3327" stroke-opacity=".5" stroke-width="3"/>
-            <rect x="520" y="596" width="560" height="40" rx="20" fill="#e9d8c4"/></g>
-          <g class="isik"><circle cx="800" cy="372" r="386" fill="url(#g-hale)"/><circle cx="556" cy="250" r="244" fill="url(#g-hale)"/><circle cx="1044" cy="250" r="244" fill="url(#g-hale)"/><circle cx="330" cy="330" r="311" fill="url(#g-hale)"/><circle cx="1270" cy="330" r="311" fill="url(#g-hale)"/><circle cx="120" cy="226" r="218" fill="url(#g-hale)"/><circle cx="1480" cy="226" r="218" fill="url(#g-hale)"/><circle cx="800" cy="372" r="92" fill="url(#g-yanan)"/><circle cx="556" cy="250" r="58" fill="url(#g-yanan)"/><circle cx="1044" cy="250" r="58" fill="url(#g-yanan)"/><circle cx="330" cy="330" r="74" fill="url(#g-yanan)"/><circle cx="1270" cy="330" r="74" fill="url(#g-yanan)"/><circle cx="120" cy="226" r="52" fill="url(#g-yanan)"/><circle cx="1480" cy="226" r="52" fill="url(#g-yanan)"/><rect x="520" y="596" width="560" height="40" rx="20" fill="#fff1da" opacity=".75"/></g>
-        </svg>
-        </div>
-        <div class="soz">
-          <h1><span class="gizli">Zenno Design Studio. </span>Tasarım, detaylarda hayat bulur.</h1>
-          <a href="#projeler">Projeleri keşfedin</a>
-        </div>
+    <section class="giris" id="ana-sayfa">
+      <div class="giris-yazi">
+        <p class="giris-tanim">İç Mimarlık &amp; Mekân Tasarımı<br>İstanbul / Türkiye</p>
+        <h1><span class="gizli">Zenno Design Studio. </span><span class="satir"><span>Tasarım,</span></span> <span class="satir"><span>detaylarda</span></span> <span class="satir"><span>hayat bulur.<i class="halka" aria-hidden="true"></i></span></span></h1>
+        <p class="giris-alt"><a href="#projeler">Projeleri keşfedin</a><a class="giris-proje" href="proje.html?proje=bone-monte">Görseldeki proje: Bone - Monte</a></p>
       </div>
+      <img class="giris-gorsel" src="projeler/bone-monte/04.webp" srcset="projeler/bone-monte/04-k.webp 900w, projeler/bone-monte/04.webp 1800w" sizes="(max-width: 800px) 100vw, 56vw" width="1800" height="1800" alt="Bone - Monte: küre lambaların altında orta banko ve kemerli pencereler" fetchpriority="high">
     </section>
 
-    <section class="bolum" id="projeler" aria-labelledby="projeler-baslik">
-      <div class="bolum-ust">
-        <h2 id="projeler-baslik">Projeler</h2>
-        <div class="suzgec" role="group" aria-label="Proje kategorileri" hidden></div>
+    <section class="projeler" id="projeler" aria-labelledby="projeler-baslik">
+      <h2 class="gizli" id="projeler-baslik">Projeler</h2>
+      <div class="arac" hidden>
+        <div class="suzgec" role="group" aria-label="Proje türü"></div>
+        <div class="gorunum" role="group" aria-label="Görünüm"><span aria-hidden="true">Görünüm</span><button type="button" data-sutun="2" aria-pressed="false" aria-label="2 sütun">2</button><button type="button" data-sutun="4" aria-pressed="true" aria-label="4 sütun">4</button></div>
       </div>
-      <div class="bos">
-        <div class="proje-izgara"><div><p>Projeler yakında burada.</p></div><div></div></div>
-      </div>
-      <ul class="proje-izgara" id="proje-liste" hidden></ul>
+      <ul class="izgara" id="proje-liste"></ul>
+      <noscript><p>Projeleri görmek için tarayıcınızda JavaScript açık olmalı. Çalışmalarımızı <a href="https://www.instagram.com/zennodesignstudio/">Instagram</a> üzerinden de inceleyebilirsiniz.</p></noscript>
     </section>
 
-    <section class="bolum studyo" id="studyo" aria-labelledby="studyo-baslik">
-      <h2 id="studyo-baslik">Stüdyo</h2>
-      <div>
-        <section>
-          <h3>Biz Kimiz?</h3>
-          <p>Zenno, işlevsellik, estetik ve kullanıcı deneyimini bir araya getirerek özgün mekânlar tasarlayan bir iç mimarlık stüdyosudur.</p>
-          <p>İki iç mimar, ortak bir tasarım anlayışı.</p>
-        </section>
-        <section>
-          <h3>Tasarım Anlayışımız</h3>
-          <p>Bizim için iyi tasarım; yalnızca güzel görünen değil, iyi çalışan ve iyi hissettiren mekânlar yaratmaktır.</p>
-        </section>
+    <section class="hakkimizda" id="hakkimizda" aria-labelledby="hakkimizda-baslik">
+      <div class="hakkimizda-yazi">
+        <h2 id="hakkimizda-baslik">Hakkımızda</h2>
+        <h3>Biz Kimiz</h3>
+        <p>Zenno, işlevsellik, estetik ve kullanıcı deneyimini bir araya getirerek özgün mekânlar tasarlayan bir iç mimarlık stüdyosudur. İki iç mimar, ortak bir tasarım anlayışı.</p>
+        <h3>Tasarım Anlayışımız</h3>
+        <p>Bizim için iyi tasarım; yalnızca güzel görünen değil, iyi çalışan ve iyi hissettiren mekânlar yaratmaktır.</p>
+        <h3>Tasarım Felsefemiz</h3>
+        <p>İşlev, Estetik, Atmosfer</p>
       </div>
-    </section>
-
-    <section class="bolum felsefe" aria-labelledby="felsefe-baslik">
-      <div class="kure" aria-hidden="true"></div>
-      <h2 id="felsefe-baslik">Tasarım Felsefemiz</h2>
-      <ul>
-        <li>İşlev</li>
-        <li>Estetik</li>
-        <li>Atmosfer</li>
-      </ul>
+      <div class="cephe">
+        <img src="projeler/basak-firin/02.webp" srcset="projeler/basak-firin/02-k.webp 900w, projeler/basak-firin/02.webp 1800w" sizes="(max-width: 800px) 100vw, 57vw" width="1800" height="1800" loading="lazy" alt="Başak Fırın cephesinin gündüz görünümü">
+        <div class="cephe-gok" aria-hidden="true"><svg viewBox="208 628 1592 510" fill="currentColor"><use href="#l-zenn"/><use href="#l-o"/></svg></div>
+      </div>
     </section>
 
     <section class="bolum" id="hizmetler" aria-labelledby="hizmetler-baslik">
@@ -166,7 +132,7 @@
         <ul>
         <li><a href="#ana-sayfa">Ana Sayfa</a></li>
         <li><a href="#projeler">Projeler</a></li>
-        <li><a href="#studyo">Stüdyo</a></li>
+        <li><a href="#hakkimizda">Hakkımızda</a></li>
         <li><a href="#hizmetler">Hizmetler</a></li>
         <li><a href="#iletisim">İletişim</a></li>
         </ul>
