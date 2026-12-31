@@ -251,6 +251,45 @@
     });
   })();
 
+  /* Aşağıya Kaydır: ilk ekrandaki buton görünmez olunca sayfanın kenarında devam eder */
+  (() => {
+    const ilk = $(".asagi");
+    const ok = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M6 15l6 6 6-6"/></svg>';
+    const halka = oge("span", { innerHTML: ok });
+    halka.setAttribute("aria-hidden", "true");
+    const kaydir = oge("button", { type: "button", className: "kaydir" }, oge("b", { textContent: y("Aşağıya Kaydır", "Scroll Down") }), halka);
+    govde.append(kaydir);
+    const duraklar = () => document.querySelectorAll("main > section, .galeri, .sonraki, .alt");
+    const kalan = () => document.documentElement.scrollHeight - innerHeight - scrollY;
+    function guncelle() {
+      const r = ilk && ilk.getBoundingClientRect();
+      const ilkGorunur = r && r.bottom > ust.offsetHeight && r.top < innerHeight;
+      kaydir.classList.toggle("acik", !ilkGorunur && kalan() > 8);
+      const k = halka.getBoundingClientRect(), orta = k.top + k.height / 2;
+      kaydir.classList.toggle("koyu", [...document.querySelectorAll(".surec, .alt")].some((b) => {
+        const s = b.getBoundingClientRect();
+        return s.top <= orta && s.bottom >= orta;
+      }));
+    }
+    /* Sonraki bölüme gider; bölüm ekrandan uzunsa hiçbir yeri atlamamak için bir ekran iner */
+    kaydir.addEventListener("click", () => {
+      const pay = ust.offsetHeight;
+      const ekran = (innerHeight - pay) * 0.9;
+      const uzaklik = [...duraklar()].map((b) => b.getBoundingClientRect().top - pay).find((u) => u > 8);
+      scrollBy({ top: Math.min(uzaklik || ekran, ekran) });
+    });
+    let sirada = false;
+    const planla = () => {
+      if (sirada) return;
+      sirada = true;
+      requestAnimationFrame(() => { sirada = false; guncelle(); });
+    };
+    addEventListener("scroll", planla, { passive: true });
+    addEventListener("resize", planla);
+    addEventListener("load", planla);
+    new ResizeObserver(planla).observe(govde);
+  })();
+
   /* İletişim formu: ziyaretçinin e-posta uygulamasında hazır bir ileti açar */
   const form = $("#iletisim-formu");
   if (form) {
