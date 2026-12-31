@@ -171,6 +171,86 @@
     resim.draggable = false;
   })();
 
+  /* Bağlantı bir soruya gidiyorsa cevabını aç */
+  const soruAc = () => {
+    const hedef = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (hedef && hedef.tagName === "DETAILS") hedef.open = true;
+  };
+  soruAc();
+  addEventListener("hashchange", soruAc);
+
+  /* Sitede arama: projeler projeler.js dosyasından, diğer içerik ana sayfanın kendi metninden okunur */
+  const araDugme = $(".ara");
+  if (araDugme) (() => {
+    const anaSayfa = Boolean($("#hizmetler"));
+    /* Büyük küçük harf ve Türkçe karakter farkını yok say: "ic mimari", "İç Mimari" ile eşleşir */
+    const sade = (m) => ` ${m.toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim()}`;
+    const kayit = (grup, baslik, metin, href) => ({ grup, baslik, metin, href, b: sade(baslik), m: sade(`${grup} ${baslik} ${metin}`) });
+    const projeKayit = liste.map((p) => kayit(y("Proje", "Project"), p.ad, `${p.altbaslik}. ${p.metin.join(" ")} ${tur(p.kategori)}`, baglanti(p)));
+    const yazi = (e) => (e ? e.textContent.replace(/\s+/g, " ").trim() : "");
+    const sayfaKayit = (d) => {
+      const yol = anaSayfa ? "" : "index.html";
+      const topla = (secici, grup, bas) => [...d.querySelectorAll(secici)].map((e) =>
+        kayit(grup, yazi($(bas, e)), [...e.querySelectorAll("p")].map(yazi).join(" "), `${yol}#${e.id}`));
+      return [
+        ...topla(".hizmet-liste li", y("Hizmet", "Service"), "h3"),
+        ...topla(".surec li", yazi($("#surec-baslik", d)), "h3"),
+        ...topla(".sorular details", y("Soru", "Question"), "summary"),
+        ...[...d.querySelectorAll(".hakkimizda h3")].map((h) => kayit(yazi($("#hakkimizda-baslik", d)), yazi(h), yazi(h.nextElementSibling), `${yol}#hakkimizda`)),
+        kayit(y("İletişim", "Contact"), yazi($("#iletisim-baslik", d)), [...d.querySelectorAll("#iletisim address p, .cagri a, .takip h3, .takip a")].map((e) => e.getAttribute("aria-label") || yazi(e)).join(", "), `${yol}#iletisim`)
+      ];
+    };
+
+    let kayitlar = null;
+    async function hazirla() {
+      if (kayitlar) return;
+      kayitlar = projeKayit;
+      if (anaSayfa) { kayitlar = [...projeKayit, ...sayfaKayit(document)]; return; }
+      try {
+        const c = await fetch("index.html");
+        if (c.ok) kayitlar = [...projeKayit, ...sayfaKayit(new DOMParser().parseFromString(await c.text(), "text/html"))];
+        ara();
+      } catch { /* Dosya çift tıklanarak açıldıysa yalnızca projelerde aranır */ }
+    }
+
+    const alan = oge("input", { type: "search", id: "arama-alani", autocomplete: "off", placeholder: y("Proje, hizmet veya soru", "Project, service or question") });
+    const durum = oge("p", { className: "arama-durum" });
+    durum.setAttribute("role", "status");
+    const sonuc = oge("ul", { className: "arama-sonuc" });
+    const kapat = oge("button", { type: "button", className: "arama-kapat", textContent: y("Kapat", "Close") });
+    const etiket = oge("label", { className: "gizli", htmlFor: "arama-alani", textContent: y("Sitede ara", "Search the site") });
+    const formu = oge("form", {}, etiket, alan, kapat);
+    formu.setAttribute("role", "search");
+    const kutu = oge("dialog", { className: "arama" }, oge("div", {}, formu, durum, sonuc));
+    kutu.setAttribute("aria-label", y("Sitede ara", "Search the site"));
+    govde.append(kutu);
+
+    function ara() {
+      const kelimeler = sade(alan.value).trim().split(" ").filter(Boolean);
+      const bulunan = kelimeler.length ? kayitlar.filter((k) => kelimeler.every((s) => k.m.includes(` ${s}`))) : [];
+      const baslikta = (k) => kelimeler.every((s) => k.b.includes(` ${s}`));
+      bulunan.sort((a, b) => baslikta(b) - baslikta(a));
+      sonuc.replaceChildren(...bulunan.map((k) => oge("li", {}, oge("a", { href: k.href },
+        oge("span", { className: "arama-grup", textContent: k.grup }), oge("strong", { textContent: k.baslik }), oge("span", { className: "arama-metin", textContent: k.metin })))));
+      const n = bulunan.length;
+      durum.textContent = !kelimeler.length ? "" : n ? y(`${n} sonuç`, `${n} result${n > 1 ? "s" : ""}`)
+        : y("Sonuç bulunamadı. Başka bir kelime deneyin.", "No results found. Try another word.");
+    }
+    araDugme.addEventListener("click", () => {
+      menu(false);
+      hazirla();
+      kutu.showModal();
+      alan.select();
+    });
+    alan.addEventListener("input", ara);
+    formu.addEventListener("submit", (e) => { e.preventDefault(); const ilk = $("a", sonuc); if (ilk) ilk.click(); });
+    kapat.addEventListener("click", () => kutu.close());
+    kutu.addEventListener("click", (e) => {
+      if (e.target === kutu) kutu.close();
+      if (e.target.closest("a")) { kutu.close(); setTimeout(soruAc); }
+    });
+  })();
+
   /* İletişim formu: ziyaretçinin e-posta uygulamasında hazır bir ileti açar */
   const form = $("#iletisim-formu");
   if (form) {
