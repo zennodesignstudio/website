@@ -73,7 +73,7 @@
       const g = p.galeri[0], oran = Math.min(1, g.en / g.boy);
       const li = oge("li", {}, oge("a", { className: "kart", href: baglanti(p) },
         gorsel({ ...g, aciklama: "" }, boyut(oran), { loading: "lazy" }),
-        oge("div", { className: "kart-yazi" }, oge("h3", { textContent: p.ad }), oge("p", { textContent: tur(p.kategori) }))));
+        oge("div", { className: "kart-yazi" }, oge("h3", { textContent: p.ad }), oge("p", { textContent: tur(p.kategori) + (p.tur ? y(", 360 tur", ", 360 tour") : "") }))));
       li.style.setProperty("--oran", g.en / g.boy);
       return { p, li, oran };
     });
@@ -180,6 +180,230 @@
     ustGuncelle();
   })();
 
+  /* 360 tur: eş dikdörtgen görseller WebGL ile çizilir, kütüphane kullanılmaz */
+  function turKur(p) {
+    const t = p.tur, n = t.noktalar;
+    const ad = (x) => y(x.ad, x.adEn);
+    const RAD = Math.PI / 180, sinirla = (v, a, b) => Math.min(b, Math.max(a, v));
+    const sakin = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const tuval = oge("canvas", { tabIndex: 0 });
+    tuval.setAttribute("role", "application");
+    tuval.setAttribute("aria-label", y(`${p.ad} 360 tur. Çevreye bakmak için ok tuşlarını, yakınlaşmak için artı ve eksi tuşlarını kullanın.`, `${p.ad} 360 tour. Use the arrow keys to look around and plus or minus to zoom.`));
+    const kapak = oge("img", { src: KOK + t.kapak, alt: "", width: 1600, height: 900, loading: "lazy" });
+    const isaret = oge("button", { type: "button", className: "tur-isaret", hidden: true }, oge("i"));
+    const sahne = oge("div", { className: "tur-sahne" }, kapak, tuval, isaret);
+    const secenek = n.map((x, i) => oge("button", { type: "button", textContent: ad(x), onclick: () => gec(i) }));
+    const dugmeYap = (yazi, etiket, is) => {
+      const d = oge("button", { type: "button", textContent: yazi, onclick: is });
+      if (etiket) d.setAttribute("aria-label", etiket);
+      return d;
+    };
+    const tam = dugmeYap(y("Tam ekran", "Full screen"), "", () => tamEkran(!bolge.classList.contains("tam")));
+    const durum = oge("p", { className: "tur-durum" });
+    durum.setAttribute("role", "status");
+    const noktaKutusu = oge("div", { className: "tur-noktalar" }, ...secenek);
+    noktaKutusu.setAttribute("role", "group");
+    noktaKutusu.setAttribute("aria-label", y("Bakış noktası", "Viewpoint"));
+    const bolge = oge("section", { className: "tur", id: "tur" }, sahne,
+      oge("div", { className: "tur-yan" },
+        oge("h2", { id: "tur-baslik", textContent: y("360 Tur", "360 Tour") }),
+        oge("p", { textContent: `${y(t.aciklama, t.aciklamaEn)}. ${y("Çevrenize bakmak için görseli sürükleyin.", "Drag the image to look around.")}` }),
+        durum, noktaKutusu,
+        oge("div", { className: "tur-arac" },
+          dugmeYap("−", y("Uzaklaş", "Zoom out"), () => yakinlas(1.15)), dugmeYap("+", y("Yakınlaş", "Zoom in"), () => yakinlas(1 / 1.15)), tam)));
+    bolge.setAttribute("aria-labelledby", "tur-baslik");
+
+    let gl, yer, doku = [], simdi = 0, onceki = 0, karisim = 1, hazir = false, istek = 0, son = 0;
+    let yon = n[0].bakis[0], egim = n[0].bakis[1], aci = 95, eskiKay = 0, eskiEgim = 0, hizX = 0, hizY = 0, giris = null;
+    const resimler = [];
+
+    const SEKIL = "attribute vec2 k;varying vec2 q;void main(){q=k;gl_Position=vec4(k,0.,1.);}";
+    const BOYA = `precision highp float;varying vec2 q;uniform sampler2D a,b;uniform vec2 o,d;uniform vec3 g;uniform float m;
+      const float P=3.14159265359;
+      vec3 al(sampler2D s,vec3 r,float n){return texture2D(s,vec2(fract((atan(r.x,r.z)-n)/(2.*P)+.5),.5-asin(clamp(r.y,-1.,1.))/P)).rgb;}
+      vec3 don(float e){vec3 r=normalize(vec3(q*o,1.));float c=cos(e),s=sin(e);r=vec3(r.x,r.y*c+r.z*s,r.z*c-r.y*s);
+      c=cos(g.x);s=sin(g.x);return vec3(r.x*c+r.z*s,r.y,r.z*c-r.x*s);}
+      void main(){gl_FragColor=vec4(mix(al(a,don(g.z),d.x),al(b,don(g.y),d.y),m),1.);}`;
+    function hazirla() {
+      gl = tuval.getContext("webgl", { alpha: false, antialias: false });
+      if (!gl) throw new Error("WebGL");
+      const pr = gl.createProgram();
+      [[gl.VERTEX_SHADER, SEKIL], [gl.FRAGMENT_SHADER, BOYA]].forEach(([tip, kod]) => {
+        const s = gl.createShader(tip);
+        gl.shaderSource(s, kod); gl.compileShader(s); gl.attachShader(pr, s);
+      });
+      gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error("WebGL");
+      gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const k = gl.getAttribLocation(pr, "k");
+      gl.enableVertexAttribArray(k);
+      gl.vertexAttribPointer(k, 2, gl.FLOAT, false, 0, 0);
+      yer = Object.fromEntries(["a", "b", "o", "d", "g", "m"].map((u) => [u, gl.getUniformLocation(pr, u)]));
+      doku = [];
+    }
+    function dokuYap(i) {
+      if (doku[i]) return;
+      const d = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, d);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, resimler[i]);
+      [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([a, b]) => gl.texParameteri(gl.TEXTURE_2D, a, b));
+      doku[i] = d;
+    }
+    const inen = [];
+    const indir = (i) => inen[i] || (inen[i] = (async () => {
+      const r = new Image();
+      const kucuk = matchMedia("(max-width: 800px)").matches || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 5000;
+      r.src = KOK + (kucuk ? n[i].kucuk : n[i].dosya);
+      await r.decode();
+      resimler[i] = r;
+      dokuYap(i);
+    })().catch((h) => { inen[i] = null; throw h; }));
+
+    const odak = () => Math.max(sahne.clientWidth, sahne.clientHeight) / 2 / Math.tan(aci * RAD / 2);
+    function ciz(zaman) {
+      istek = 0;
+      const gecen = Math.min(50, zaman - son || 16);
+      son = zaman;
+      if (giris) {
+        const k = Math.min(1, (zaman - (giris.bas || (giris.bas = zaman))) / 4200);
+        yon = giris.yon + 70 * (1 - k) ** 3;
+        if (k === 1) giris = null;
+      }
+      if (Math.abs(hizX) + Math.abs(hizY) > 0.002 && !parmak.size) {
+        yon += hizX * gecen; egim += hizY * gecen;
+        const s = Math.exp(-gecen / 220); hizX *= s; hizY *= s;
+      }
+      if (karisim < 1) karisim = sakin ? 1 : Math.min(1, karisim + gecen / 800);
+      egim = sinirla(egim, -85, 85);
+      const w = sahne.clientWidth, h = sahne.clientHeight, dpr = Math.min(2, devicePixelRatio || 1), f = odak();
+      const W = Math.round(w * dpr), H = Math.round(h * dpr);
+      if (tuval.width !== W || tuval.height !== H) { tuval.width = W; tuval.height = H; }
+      if (!hazir || gl.isContextLost()) return;
+      gl.viewport(0, 0, W, H);
+      [onceki, simdi].forEach((i, k) => { gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, doku[i]); });
+      gl.uniform1i(yer.a, 0); gl.uniform1i(yer.b, 1);
+      gl.uniform2f(yer.o, w / 2 / f, h / 2 / f);
+      gl.uniform2f(yer.d, (n[onceki].yon + eskiKay) * RAD, n[simdi].yon * RAD);
+      gl.uniform3f(yer.g, yon * RAD, egim * RAD, eskiEgim * RAD);
+      gl.uniform1f(yer.m, karisim * karisim * (3 - 2 * karisim));
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+      /* Zemindeki halka diğer noktayı gösterir */
+      const [gy, ge] = n[simdi].gecis, fark = (gy - yon) * RAD, e = egim * RAD, c = Math.cos(ge * RAD);
+      const x = c * Math.sin(fark), y1 = Math.sin(ge * RAD), z1 = c * Math.cos(fark);
+      const yy = y1 * Math.cos(e) - z1 * Math.sin(e), z = z1 * Math.cos(e) + y1 * Math.sin(e);
+      const px = w / 2 + x / z * f, py = h / 2 - yy / z * f;
+      isaret.hidden = karisim < 1 || z < 0.1 || px < 32 || px > w - 32 || py < 32 || py > h - 32;
+      isaret.style.transform = `translate(${px}px, ${py}px)`;
+      if (giris || karisim < 1 || Math.abs(hizX) + Math.abs(hizY) > 0.002) iste360();
+    }
+    function iste360() { if (!istek) istek = requestAnimationFrame(ciz); }
+    function dur() { giris = null; hizX = hizY = 0; }
+    function yakinlas(k) { dur(); aci = sinirla(aci * k, 40, 110); iste360(); }
+
+    function secili() {
+      secenek.forEach((d, i) => d.setAttribute("aria-pressed", String(i === simdi)));
+      isaret.setAttribute("aria-label", `${y("Şu noktaya geç", "Go to")}: ${ad(n[(simdi + 1) % n.length])}`);
+    }
+    async function gec(i) {
+      if (i === simdi || !hazir) return;
+      dur();
+      if (!doku[i]) durum.textContent = y("Yükleniyor", "Loading");
+      try { await indir(i); } catch { durum.textContent = y("Görsel yüklenemedi. Yeniden deneyin.", "The image could not be loaded. Try again."); return; }
+      durum.textContent = "";
+      if (i === simdi) return;
+      eskiKay = n[i].bakis[0] - yon; eskiEgim = egim;
+      [yon, egim] = n[i].bakis;
+      onceki = simdi; simdi = i; karisim = 0; son = 0;
+      secili(); iste360();
+    }
+    isaret.addEventListener("click", () => gec((simdi + 1) % n.length));
+
+    /* Sürükleme, iki parmakla yakınlaşma */
+    const parmak = new Map();
+    let aralik = 0, sonOlay = 0;
+    const uzaklik = () => { const [a, b] = [...parmak.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+    tuval.addEventListener("pointerdown", (e) => {
+      if (e.button) return;
+      dur();
+      parmak.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      tuval.setPointerCapture(e.pointerId);
+      if (parmak.size === 2) aralik = uzaklik();
+      sonOlay = e.timeStamp;
+    });
+    tuval.addEventListener("pointermove", (e) => {
+      const b = parmak.get(e.pointerId);
+      if (!b) return;
+      const dx = e.clientX - b.x, dy = e.clientY - b.y;
+      b.x = e.clientX; b.y = e.clientY;
+      if (parmak.size === 2) { const u = uzaklik(); if (u > 0) aci = sinirla(aci * aralik / u, 40, 110); aralik = u; }
+      else {
+        const k = 1 / odak() / RAD, sure = Math.max(4, e.timeStamp - sonOlay);
+        yon -= dx * k; egim += dy * k;
+        hizX = sinirla(hizX * 0.6 - dx * k / sure * 0.4, -0.18, 0.18); hizY = sinirla(hizY * 0.6 + dy * k / sure * 0.4, -0.1, 0.1);
+      }
+      sonOlay = e.timeStamp;
+      iste360();
+    });
+    const birak = (e) => {
+      if (!parmak.delete(e.pointerId)) return;
+      if (sakin || e.timeStamp - sonOlay > 80) hizX = hizY = 0;
+      son = 0; iste360();
+    };
+    ["pointerup", "pointercancel"].forEach((o) => tuval.addEventListener(o, birak));
+    tuval.addEventListener("wheel", (e) => { if (bolge.classList.contains("tam")) { e.preventDefault(); yakinlas(Math.exp(e.deltaY * 0.001)); } }, { passive: false });
+    tuval.addEventListener("keydown", (e) => {
+      const o = { ArrowLeft: [-6, 0], ArrowRight: [6, 0], ArrowUp: [0, 5], ArrowDown: [0, -5] }[e.key];
+      if (o) { dur(); yon += o[0]; egim += o[1]; iste360(); }
+      else if (e.key === "+" || e.key === "=") yakinlas(1 / 1.15);
+      else if (e.key === "-") yakinlas(1.15);
+      else return;
+      e.preventDefault();
+    });
+
+    /* Tam ekran: tarayıcı izin vermezse (iPhone) sayfanın tamamını kaplar */
+    function tamEkran(ac) {
+      bolge.classList.toggle("tam", ac);
+      govde.classList.toggle("tur-acik", ac);
+      tam.textContent = ac ? y("Kapat", "Close") : y("Tam ekran", "Full screen");
+      [ust, $(".alt")].forEach((x) => { x.inert = ac; });
+      if (ac && bolge.requestFullscreen) bolge.requestFullscreen().catch(() => {});
+      else if (!ac && document.fullscreenElement) document.exitFullscreen();
+    }
+    document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && bolge.classList.contains("tam")) tamEkran(false); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && bolge.classList.contains("tam")) tamEkran(false); });
+
+    /* WebGL yoksa ya da site dosyadan açıldıysa görsel düz hâliyle kaydırılır */
+    function duz() {
+      hazir = false;
+      bolge.classList.add("duz");
+      kapak.src = KOK + n[0].kucuk; kapak.width = 4096; kapak.height = 2048;
+      kapak.alt = `${p.ad}: ${ad(n[0])}`;
+    }
+    let basladi = false;
+    async function basla() {
+      try {
+        hazirla();
+        await indir(0);
+        hazir = true;
+        bolge.classList.add("hazir");
+        if (!sakin) giris = { yon: n[0].bakis[0] };
+        iste360();
+      } catch { duz(); return; }
+      if (!(navigator.connection && navigator.connection.saveData)) indir(1).catch(() => {});
+    }
+    tuval.addEventListener("webglcontextlost", (e) => { e.preventDefault(); hazir = false; });
+    tuval.addEventListener("webglcontextrestored", () => {
+      try { hazirla(); resimler.forEach((r, i) => dokuYap(i)); hazir = true; iste360(); } catch { duz(); }
+    });
+    new IntersectionObserver(([k], g) => { if (k.isIntersecting && !basladi) { basladi = true; g.disconnect(); basla(); } }, { rootMargin: "200px 0px" }).observe(sahne);
+    new ResizeObserver(() => { if (hazir) iste360(); }).observe(sahne);
+    secili();
+    return bolge;
+  }
+
   /* Proje sayfası */
   const proje = $("#proje");
   if (proje) (() => {
@@ -208,8 +432,15 @@
         oge("h1", { textContent: p.ad }),
         oge("p", { className: "proje-tur", textContent: p.altbaslik }),
         oge("div", { className: "proje-metin" }, ...p.metin.map((m) => oge("p", { textContent: m }))),
-        kunye),
+        kunye,
+        ...(p.tur ? [oge("a", { className: "tur-git", href: "#tur", textContent: y("360 turu gezin", "Take the 360 tour") })] : [])),
       oge("div", { className: "proje-kapak" }, buton(0, "(max-width: 800px) 100vw, 57vw", { fetchPriority: "high" }))));
+
+    if (p.tur) {
+      const tur360 = turKur(p);
+      proje.append(tur360);
+      if (location.hash === "#tur") requestAnimationFrame(() => tur360.scrollIntoView());
+    }
 
     /* Kalan görseller ikişerli satırlar; sayı tekse son satır üçlü */
     const galeri = oge("div", { className: "galeri" });
@@ -270,6 +501,7 @@
     const kayit = (grup, baslik, metin, href) => ({ grup, baslik, metin, href, b: sade(baslik), m: sade(`${grup} ${baslik} ${metin}`) });
     const projeKayit = liste.map((p) => kayit(y("Proje", "Project"), p.ad, `${p.altbaslik}. ${p.metin.join(" ")} ${tur(p.kategori)}`, baglanti(p)));
     const animasyonKayit = animasyonlu.map((p) => kayit(y("Animasyon", "Animation"), p.ad, anlat(p), `${anaSayfa ? "" : "index.html"}#animasyonlar`));
+    const turKayit = liste.filter((p) => p.tur).map((p) => kayit(y("360 Tur", "360 Tour"), p.ad, y(p.tur.aciklama, p.tur.aciklamaEn), `${baglanti(p)}#tur`));
     const yazi = (e) => (e ? e.textContent.replace(/\s+/g, " ").trim() : "");
     const sayfaKayit = (d) => {
       const yol = anaSayfa ? "" : "index.html";
@@ -287,7 +519,7 @@
     let kayitlar = null;
     async function hazirla() {
       if (kayitlar) return;
-      const hazirKayit = [...projeKayit, ...animasyonKayit];
+      const hazirKayit = [...projeKayit, ...turKayit, ...animasyonKayit];
       kayitlar = hazirKayit;
       if (anaSayfa) { kayitlar = [...hazirKayit, ...sayfaKayit(document)]; return; }
       try {
@@ -343,14 +575,14 @@
     halka.setAttribute("aria-hidden", "true");
     const kaydir = oge("button", { type: "button", className: "kaydir" }, oge("b", { textContent: y("Aşağıya Kaydır", "Scroll Down") }), halka);
     govde.append(kaydir);
-    const duraklar = () => document.querySelectorAll("main > section, .galeri, .sonraki, .alt");
+    const duraklar = () => document.querySelectorAll("main > section, .tur, .galeri, .sonraki, .alt");
     const kalan = () => document.documentElement.scrollHeight - innerHeight - scrollY;
     function guncelle() {
       const r = ilk && ilk.getBoundingClientRect();
       const ilkGorunur = r && r.bottom > ust.offsetHeight && r.top < innerHeight;
       kaydir.classList.toggle("acik", !ilkGorunur && kalan() > 8);
       const k = halka.getBoundingClientRect(), orta = k.top + k.height / 2;
-      kaydir.classList.toggle("koyu", [...document.querySelectorAll(".animasyon, .surec, .alt")].some((b) => {
+      kaydir.classList.toggle("koyu", [...document.querySelectorAll(".animasyon, .surec, .tur, .alt")].some((b) => {
         const s = b.getBoundingClientRect();
         return s.top <= orta && s.bottom >= orta;
       }));
