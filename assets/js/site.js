@@ -187,6 +187,22 @@
       return !hata;
     };
     form.noValidate = true;
+
+    /* Teklif ve ön görüşme düğmeleri: konuyu ve ilk cümleyi forma yazar */
+    let konuBasi = y("Proje görüşmesi", "Project enquiry");
+    let hazir = "";
+    document.querySelectorAll(".cagri a").forEach((a) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      konuBasi = a.dataset.konu;
+      const mesaj = form.elements.mesaj;
+      if (!mesaj.value.trim() || mesaj.value === hazir) {
+        mesaj.value = hazir = a.dataset.mesaj;
+        if (mesaj.getAttribute("aria-invalid") === "true") denetle("mesaj");
+      }
+      const alan = ["ad", "eposta"].map((ad) => form.elements[ad]).find((x) => !x.value.trim()) || mesaj;
+      alan.focus({ preventScroll: true });
+      alan.scrollIntoView({ block: "nearest" });
+    }));
     Object.keys(kural).forEach((ad) => form.elements[ad].addEventListener("input", () => {
       if (form.elements[ad].getAttribute("aria-invalid") === "true") denetle(ad);
     }));
@@ -195,7 +211,7 @@
       const yanlis = Object.keys(kural).filter((ad) => !denetle(ad));
       if (yanlis.length) { form.elements[yanlis[0]].focus(); return; }
       const d = Object.fromEntries(new FormData(form));
-      const konu = `${y("Proje görüşmesi", "Project enquiry")}: ${d.ad.trim()}`;
+      const konu = `${konuBasi}: ${d.ad.trim()}`;
       const ileti = `${d.mesaj.trim()}\n\n${y("Ad soyad", "Name")}: ${d.ad.trim()}\n${y("E-posta", "Email")}: ${d.eposta.trim()}${d.tur ? `\n${y("Proje türü", "Project type")}: ${d.tur}` : ""}`;
       $("#form-durum").textContent = y("E-posta uygulamanız açılıyor. Açılmazsa zennodesignstudio@gmail.com adresine yazabilirsiniz.", "Your email app is opening. If it does not, write to zennodesignstudio@gmail.com.");
       location.href = `mailto:zennodesignstudio@gmail.com?subject=${encodeURIComponent(konu)}&body=${encodeURIComponent(ileti)}`;
