@@ -1,17 +1,19 @@
-# Proje ekleme
+# Projeler
 
-Projeler `projeler.json` dosyasından okunur. Liste boşken sitede "Projeler yakında burada." yazar.
+Projeler `projeler.js` dosyasından okunur. Sitede listedeki sırayla görünür.
 
-Her proje için görselleri `projeler/<kod>/` klasörüne koyun ve listeye şu alanlarla bir kayıt ekleyin:
+Yeni proje için görselleri `projeler/<kod>/` klasörüne koyun ve listeye şu alanlarla bir kayıt ekleyin:
 
 | Alan | Açıklama |
 | --- | --- |
 | `kod` | Adreste görünen kısa ad: küçük harf, Türkçe karakter ve boşluk yok |
 | `ad` | Proje adı |
+| `altbaslik` | Örnek: `İç Mekân Tasarımı` |
 | `kategori` | `Konut`, `Ticari` veya `Konsept` |
-| `yer`, `yil` | İsteğe bağlı, metin |
-| `kapak` | Görsel: `dosya`, `aciklama`, `en`, `boy` |
-| `metin` | Paragraf listesi |
-| `galeri` | Görsel listesi, `kapak` ile aynı alanlar |
+| `yer`, `yil` | Konum ve yıl. Boş kalırsa sitede görünmez |
+| `metin` | Paragraf listesi. İlk paragraf büyük yazılır |
+| `galeri` | Görsel listesi. İlk görsel kapaktır |
+
+Her görselde `dosya` (uzun kenarı 1800 piksel), `kucuk` (900 piksel), `aciklama`, `en` ve `boy` bulunur.
 
 Müşteri adı yazılmaz.
