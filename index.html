@@ -8,10 +8,10 @@
   <meta name="theme-color" content="#372d2b">
   <link rel="icon" href="assets/img/simge.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/josefin-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css?v=18">
+  <link rel="stylesheet" href="assets/css/site.css?v=19">
   <script>document.documentElement.classList.add("js")</script>
-  <script src="projeler/projeler.js?v=18" defer></script>
-  <script src="assets/js/site.js?v=18" defer></script>
+  <script src="projeler/projeler.js?v=19" defer></script>
+  <script src="assets/js/site.js?v=19" defer></script>
   <link rel="canonical" href="https://zennodesignstudio.github.io/website/">
   <link rel="alternate" hreflang="tr" href="https://zennodesignstudio.github.io/website/">
   <link rel="alternate" hreflang="en" href="https://zennodesignstudio.github.io/website/en/">
@@ -136,45 +136,16 @@
         <details id="soru-5"><summary>Projem için yaklaşık bütçe çıkarıyor musunuz?</summary><p>Evet. Tasarım onaylandıktan sonra çizimler ve malzeme listeleriyle birlikte yaklaşık bütçeyi de hazırlıyoruz.</p></details>
         <details id="soru-6"><summary>Projeyi anahtar teslim tamamlıyor musunuz?</summary><p>Evet. Dilerseniz uygulamayı koordine ediyor, projeyi anahtar teslim tamamlıyoruz.</p></details>
         <details id="soru-7"><summary>Hangi tür projeler üzerinde çalışıyorsunuz?</summary><p>Konut, ticari ve konsept projeler tasarlıyoruz.</p></details>
-        <details id="soru-8"><summary>Sizinle nasıl iletişime geçebilirim?</summary><p><a href="#iletisim">İletişim bölümündeki</a> formu doldurabilir veya <a href="mailto:zennodesignstudio@gmail.com">zennodesignstudio@gmail.com</a> adresine yazabilirsiniz.</p></details>
+        <details id="soru-8"><summary>Sizinle nasıl iletişime geçebilirim?</summary><p><a href="talep.html">Proje talep formunu</a> doldurabilir veya <a href="mailto:zennodesignstudio@gmail.com">zennodesignstudio@gmail.com</a> adresine yazabilirsiniz.</p></details>
       </div>
     </section>
 
     <section class="bolum iletisim" id="iletisim" aria-labelledby="iletisim-baslik">
+      <h2 id="iletisim-baslik">Projenizi konuşalım.</h2>
       <div>
-        <h2 id="iletisim-baslik">Projenizi konuşalım.</h2>
-        <address>
-          <p><a href="mailto:zennodesignstudio@gmail.com">zennodesignstudio@gmail.com</a></p>
-          <p>İstanbul / Türkiye</p>
-        </address>
-        <div class="cagri">
-          <a class="dugme" href="#iletisim-formu" data-konu="Teklif talebi" data-mesaj="Projem için teklif almak istiyorum.">Teklif Alın</a>
-          <a class="dugme dugme-cizgi" href="#iletisim-formu" data-konu="Ön görüşme talebi" data-mesaj="Projem için bir ön görüşme planlamak istiyorum.">Ön Görüşme Planlayalım</a>
-        </div>
+        <p>Mekânınızı, ihtiyaçlarınızı ve aklınızdaki atmosferi anlatın, size uygun hizmeti ve süreci birlikte belirleyelim.</p>
+        <a class="dugme" href="talep.html">Proje Talep Formu<svg viewBox="0 0 32 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 6h30M25 1l5 5-5 5"/></svg></a>
       </div>
-      <form id="iletisim-formu" action="mailto:zennodesignstudio@gmail.com" method="post" enctype="text/plain">
-        <div>
-          <label for="ad">Ad soyad</label>
-          <input id="ad" name="ad" autocomplete="name" required aria-describedby="ad-hata">
-          <p class="hata" id="ad-hata" aria-live="polite"></p>
-        </div>
-        <div>
-          <label for="eposta">E-posta</label>
-          <input id="eposta" name="eposta" type="email" autocomplete="email" required aria-describedby="eposta-hata">
-          <p class="hata" id="eposta-hata" aria-live="polite"></p>
-        </div>
-        <div>
-          <label for="tur">Proje türü (isteğe bağlı)</label>
-          <select id="tur" name="tur"><option value="">Seçin</option><option>Konut</option><option>Ticari</option><option>Konsept</option></select>
-        </div>
-        <div>
-          <label for="mesaj">Mesajınız</label>
-          <textarea id="mesaj" name="mesaj" required aria-describedby="mesaj-hata"></textarea>
-          <p class="hata" id="mesaj-hata" aria-live="polite"></p>
-        </div>
-        <button class="dugme" type="submit">E-posta ile gönder</button>
-        <p id="form-durum" role="status"></p>
-      </form>
     </section>
   </main>
 
