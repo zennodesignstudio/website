@@ -31,8 +31,14 @@
   /* Menüde bulunulan bölümü işaretle */
   const baglar = [...document.querySelectorAll('.menu a[href^="#"]')];
   const bolumler = baglar.map((a) => $(a.getAttribute("href")));
+  const acilis = $(".giris"), temaRengi = $('meta[name="theme-color"]');
   function ustGuncelle() {
     ust.classList.toggle("dolu", scrollY > 8);
+    if (acilis) {
+      const uzerinde = acilis.getBoundingClientRect().bottom > ust.offsetHeight * 1.9;
+      ust.classList.toggle("render-ustu", uzerinde);
+      temaRengi.content = uzerinde ? "#372d2b" : "#f7ebdd";
+    }
     const sinir = innerHeight * 0.4;
     let secili = -1;
     bolumler.forEach((b, i) => { if (b.getBoundingClientRect().top <= sinir) secili = i; });
@@ -54,7 +60,7 @@
     const gorseli = $(".giris-gorsel", giris), sabit = $(".giris-sabit", giris);
     const YAKIN = 2.3;
     let su = -1, kare = 0;
-    const hedef = () => Math.min(1, Math.max(0, (ust.offsetHeight - giris.getBoundingClientRect().top) / (giris.offsetHeight - sabit.offsetHeight)));
+    const hedef = () => Math.min(1, Math.max(0, -giris.getBoundingClientRect().top / (giris.offsetHeight - sabit.offsetHeight)));
     function ilerle() {
       kare = 0;
       const h = hedef();
