@@ -48,6 +48,47 @@
   addEventListener("scroll", iste, { passive: true });
   addEventListener("resize", iste);
 
+  /* Giriş: kaydırdıkça renderın içine ilerle, sonunda sayfa Projeler'e kayar */
+  const giris = $(".giris");
+  if (giris && !matchMedia("(prefers-reduced-motion: reduce)").matches) (() => {
+    const gorseli = $(".giris-gorsel", giris), sabit = $(".giris-sabit", giris);
+    const YAKIN = 2.3;
+    let su = -1, kare = 0;
+    const hedef = () => Math.min(1, Math.max(0, (ust.offsetHeight - giris.getBoundingClientRect().top) / (giris.offsetHeight - sabit.offsetHeight)));
+    function ilerle() {
+      kare = 0;
+      const h = hedef();
+      su = su < 0 || Math.abs(h - su) < 0.0005 ? h : su + (h - su) * 0.16;
+      /* Üstel büyüme, hız hep aynı hissedilsin diye */
+      gorseli.style.transform = `scale(${YAKIN ** su})`;
+      giris.style.setProperty("--git", Math.min(1, su * 4).toFixed(3));
+      giris.classList.toggle("icerde", su > 0.26);
+      if (su !== h) kare = requestAnimationFrame(ilerle);
+    }
+    const planla = () => { if (!kare) kare = requestAnimationFrame(ilerle); };
+    ilerle();
+    addEventListener("scroll", planla, { passive: true });
+    addEventListener("resize", planla);
+
+    /* Düğme yolculuğu kendisi yapar; ziyaretçi araya girerse durur */
+    $(".asagi", giris).addEventListener("click", (e) => {
+      e.preventDefault();
+      const bas = scrollY, son = scrollY + $("#projeler").getBoundingClientRect().top - ust.offsetHeight;
+      const sure = 1200 + 2600 * (1 - hedef());
+      let t0 = 0, dur = false;
+      const kes = () => { dur = true; };
+      const olaylar = ["wheel", "touchstart", "keydown", "pointerdown"];
+      olaylar.forEach((o) => addEventListener(o, kes, { passive: true }));
+      requestAnimationFrame(function adim(t) {
+        t0 = t0 || t;
+        const k = Math.min(1, (t - t0) / sure);
+        if (!dur) scrollTo({ top: bas + (son - bas) * (k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) ** 2), behavior: "instant" });
+        if (k < 1 && !dur) requestAnimationFrame(adim);
+        else olaylar.forEach((o) => removeEventListener(o, kes));
+      });
+    });
+  })();
+
   /* Projeler */
   const liste = (window.PROJELER || []).map((p) => (EN && p.en ? { ...p, ...p.en, galeri: p.galeri.map((g, i) => ({ ...g, aciklama: p.en.gorseller[i] || "" })) } : p));
   const KATEGORILER = ["Konut", "Ticari", "Konsept"];
