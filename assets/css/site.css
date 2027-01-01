@@ -74,9 +74,14 @@ ul { padding: 0; list-style: none; }
   position: sticky; z-index: 40; top: 0; height: var(--ust);
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 var(--kenar); background: var(--krem);
-  border-bottom: 1px solid transparent; transition: border-color .3s;
+  border-bottom: 1px solid transparent; transition: border-color .3s, background-color .3s, color .3s;
 }
 .ust.dolu { border-color: var(--cizgi); }
+/* Ana sayfa açılışında şerit yok: logo ve menü renderın üzerinde durur */
+.ust::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: calc(var(--ust) * 1.9); background: linear-gradient(rgb(55 45 43 / .84), rgb(55 45 43 / .66) 45%, rgb(55 45 43 / .24) 76%, transparent); opacity: 0; transition: opacity .3s; pointer-events: none; }
+.ust.render-ustu { background: transparent; border-color: transparent; color: var(--krem); }
+.ust.render-ustu::before { opacity: 1; }
+html:not(.js) .ust.render-ustu { position: relative; }
 .ust .logo { display: block; padding: 8px 0; }
 .ust .logo svg { width: 124px; height: auto; }
 .menu ul { display: flex; gap: clamp(20px, 3vw, 44px); }
@@ -90,6 +95,7 @@ ul { padding: 0; list-style: none; }
 .ara { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin-left: clamp(16px, 2.4vw, 36px); padding: 0; border: 1px solid; border-radius: 50%; background: none; cursor: pointer; transition: background-color .3s, color .3s; }
 .ara svg { width: 22px; height: 22px; }
 .ara:hover { background: var(--kahve); color: var(--krem); }
+.render-ustu .ara:hover { background: var(--krem); border-color: var(--krem); color: var(--kahve); }
 .ara + .dil { margin-left: clamp(14px, 1.8vw, 28px); }
 html:not(.js) .ara { display: none; }
 
@@ -117,10 +123,10 @@ html:not(.js) .ara { display: none; }
 }
 
 /* Giriş: render ekranı kaplar, sayfa kaydıkça içine doğru ilerlenir */
-.giris { --yuk: max(380px, calc(100svh - var(--ust))); --kare: max(100vw, var(--yuk)); background: var(--kahve); color: var(--krem); }
-.giris-sabit { position: sticky; top: var(--ust); height: var(--yuk); overflow: hidden; isolation: isolate; }
-.giris-gorsel { position: absolute; left: calc(50% - var(--kare) * .5); top: min(0px, max(var(--yuk) - var(--kare), var(--yuk) / 2 - var(--kare) * .47)); width: var(--kare); max-width: none; height: var(--kare); transform-origin: 53% 56%; }
-.giris-yazi { position: absolute; inset: 0; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(8px, 1.6svh, 18px); padding: 24px var(--kenar) clamp(20px, 4svh, 40px); }
+.giris { --yuk: max(380px, 100svh); margin-top: calc(var(--ust) * -1); --kare: max(100vw, var(--yuk)); background: var(--kahve); color: var(--krem); }
+.giris-sabit { position: sticky; top: 0; height: var(--yuk); overflow: hidden; isolation: isolate; }
+.giris-gorsel { position: absolute; left: calc(50% - var(--kare) * .5); top: min(0px, max(var(--yuk) - var(--kare), var(--yuk) / 2 - var(--kare) * .45)); width: var(--kare); max-width: none; height: var(--kare); transform-origin: 53% 56%; }
+.giris-yazi { position: absolute; inset: 0; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(8px, 1.6svh, 18px); padding: var(--ust) var(--kenar) clamp(20px, 4svh, 40px); }
 .giris-yazi::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(to top right, rgb(55 45 43 / .86), rgb(55 45 43 / .5) 28%, transparent 54%), linear-gradient(to top, rgb(55 45 43 / .6), transparent 34%); }
 .giris-yazi::before, .giris :is(.giris-tanim, h1, .giris-alt, .asagi b) { opacity: calc(1 - var(--git, 0)); }
 .giris.icerde :is(.giris-tanim, h1, .giris-alt) { visibility: hidden; }
@@ -164,6 +170,12 @@ html:not(.js) .ara { display: none; }
 @media (max-width: 800px) {
   .giris h1 { font-size: min(13vw, 9svh); }
   .giris-alt { flex-direction: column; }
+}
+/* Yan tutulan telefon */
+@media (max-height: 440px) {
+  .giris-yazi { gap: 4px; padding-bottom: 12px; }
+  .giris h1 { font-size: 8.5svh; }
+  .giris-alt { flex-direction: row; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
