@@ -303,7 +303,10 @@ html:not(.js) .ara { display: none; }
 
 /* İletişim */
 .iletisim { display: grid; grid-template-columns: 1fr 1fr; gap: 56px clamp(32px, 7vw, 128px); background: var(--kagit); }
-.iletisim h2 { margin-bottom: clamp(32px, 4vw, 64px); }
+.iletisim > div > p { margin-bottom: clamp(24px, 2.6vw, 40px); font-size: clamp(1.1875rem, 1.05rem + .7vw, 1.5625rem); line-height: 1.55; text-wrap: pretty; }
+.iletisim:not(.talep) { align-items: end; }
+.talep { padding-top: clamp(40px, 6vw, 96px); }
+.talep h1 { margin-bottom: clamp(32px, 4vw, 64px); font-size: clamp(3.125rem, 2rem + 3.9vw, 7rem); }
 .iletisim address { font-style: normal; }
 .iletisim address p + p { margin-top: 18px; }
 .iletisim address a { display: inline-block; padding: 4px 0; font-size: clamp(1.1875rem, 1rem + .85vw, 1.625rem); text-underline-offset: 6px; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
@@ -316,11 +319,22 @@ form [aria-invalid="true"] { border-bottom-color: #9c2f1c; }
 .hata { color: #9c2f1c; font-size: 1rem; }
 .dugme { justify-self: start; padding: 16px 32px; border: 0; background: var(--kahve); color: var(--krem); cursor: pointer; transition: background-color .3s; }
 .dugme:hover { background: var(--zeytin); }
-.cagri { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(32px, 4vw, 56px); }
-.cagri .dugme { border: 1px solid var(--kahve); text-align: center; text-decoration: none; }
-.cagri .dugme:hover { border-color: var(--zeytin); }
-.cagri .dugme-cizgi { background: transparent; color: var(--kahve); }
-.cagri .dugme-cizgi:hover { background: var(--kahve); border-color: var(--kahve); color: var(--krem); }
+/* İletişim formu: iki sütun, kutulu alanlar. "tam" olanlar satırı kaplar */
+#iletisim-formu { grid-template-columns: 1fr 1fr; align-items: start; gap: 24px clamp(16px, 1.8vw, 28px); }
+#iletisim-formu :is(.tam, .dugme) { grid-column: 1 / -1; }
+#iletisim-formu h2 { margin-bottom: 12px; font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem); }
+#iletisim-formu > div > p:not(.hata) { color: var(--zeytin); text-wrap: pretty; }
+#iletisim-formu :is(input:where(:not([type="checkbox"])), select, textarea) { display: block; min-height: 56px; padding: 12px 16px; border: 1px solid rgb(55 45 43 / .5); background: var(--krem); color: inherit; }
+#iletisim-formu select { padding-right: 44px; -webkit-appearance: none; appearance: none; text-overflow: ellipsis; background: var(--krem) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23372d2b' stroke-width='1.8'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center / 22px; cursor: pointer; }
+#iletisim-formu textarea { min-height: 176px; }
+#iletisim-formu textarea::placeholder { color: var(--zeytin); opacity: 1; }
+#iletisim-formu :is(input, select, textarea):focus-visible { border-color: var(--toprak); box-shadow: 0 0 0 1px var(--toprak); }
+#iletisim-formu [aria-invalid="true"] { border-color: #9c2f1c; }
+#form-durum:empty { display: none; }
+@media (max-width: 480px) { #iletisim-formu { grid-template-columns: minmax(0, 1fr); } }
+.dugme:has(svg) { display: inline-flex; align-items: center; gap: 18px; text-decoration: none; }
+.dugme svg { width: 32px; height: 12px; transition: transform .3s; }
+.dugme:hover svg { transform: translateX(6px); }
 form :is(input, textarea) { scroll-margin-block: 160px; }
 
 /* Sitede arama */
@@ -364,7 +378,6 @@ form :is(input, textarea) { scroll-margin-block: 160px; }
 
 @media (max-width: 800px) {
   .iletisim { grid-template-columns: 1fr; }
-  .cagri .dugme { flex: 1 1 auto; }
   .alt-ust ul a { padding: 9px 0; }
 }
 
