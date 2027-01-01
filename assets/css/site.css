@@ -400,11 +400,11 @@ form :is(input, textarea) { scroll-margin-block: 160px; }
 .tur-sahne { position: relative; min-height: 0; overflow: hidden; }
 .tur-sahne > img, .tur canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .tur-sahne > img { object-fit: cover; }
-.tur canvas { opacity: 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; transition: opacity .5s; }
+.tur canvas { opacity: 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; transition: opacity .5s; }
 .tur.hazir canvas { opacity: 1; }
 .tur canvas:active { cursor: grabbing; }
 .tur canvas:focus-visible { outline-offset: -3px; }
-.tur-isaret { position: absolute; top: -32px; left: -32px; display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.tur-isaret { position: absolute; top: -32px; left: -32px; display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; touch-action: none; }
 .tur-isaret i { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--kahve); transition: transform .3s var(--yumusak); }
 .tur-isaret i::after { content: ""; width: 26px; height: 26px; border: 5.5px solid var(--krem); border-radius: 50%; }
 .tur-isaret:hover i { transform: scale(1.18); }
@@ -426,7 +426,6 @@ form :is(input, textarea) { scroll-margin-block: 160px; }
 .tur.tam .tur-noktalar { display: flex; gap: 24px; margin: 0 auto 0 0; border: 0; }
 .tur.tam .tur-noktalar button { width: auto; padding: 6px 0; border: 0; font-size: 1.25rem; }
 .tur.tam .tur-arac { margin: 0; }
-.tur.tam canvas { touch-action: none; }
 .tur-acik { overflow: hidden; }
 .tur-acik .kaydir { visibility: hidden; }
 .tur.duz .tur-sahne { overflow-x: auto; }
@@ -438,7 +437,7 @@ form :is(input, textarea) { scroll-margin-block: 160px; }
   .tur h2 { margin-bottom: 8px; font-size: clamp(2.75rem, 13vw, 6rem); }
   .tur-yan { padding: 0 var(--kenar); }
   .tur-noktalar { margin-top: 20px; }
-  .tur-sahne { height: min(120vw, 70svh); }
+  .tur-sahne { height: min(120vw, 62svh); }
   .tur.tam { height: 100dvh; padding: 0; }
   .tur.tam .tur-yan { flex-wrap: wrap; gap: 4px 16px; padding-inline: 16px; }
   .tur.tam .tur-noktalar { gap: 16px; }
