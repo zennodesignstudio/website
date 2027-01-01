@@ -14,6 +14,13 @@
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122;
 }
+/* Düz z: Josefin Sans'ın küçük z harfindeki çengel kaldırıldı */
+@font-face {
+  font-family: "Josefin Sans";
+  src: url("data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMl7KZbMAAACsAAAAYGNtYXAADACtAAABDAAAACxnbHlmB2QKHwAAATgAAABcaGVhZCXzD6IAAAGUAAAANmhoZWEEzgEqAAABzAAAACRobXR4A8MATgAAAfAAAAAIbG9jYQAAAIAAAAH4AAAADG1heHAABAAKAAACBAAAACBuYW1lFlQwKgAAAiQAAAE0cG9zdP+4ADIAAANYAAAAIAAEAc8BkAAFAAACigJYAAAASwKKAlgAAAFeADIBLAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAABaRU5OAEAAegB6Au7/BgAAAu4A+gAAAAEAAAAAAaUC3gAAACAAAQAAAAEAAwABAAAADAAEACAAAAAEAAQAAQAAAHr//wAAAHr///+HAAEAAAAAAAEAMgAAAcICvAADAAABAQEBADIAAAGQAAAAAAK8AAD9RAAAAAEAHAAAAaIBpQAHAAABAQEBAQEBAQAcAOv/JQAAAXb/EgDnAAAAAAFSAAAAUwAA/qgAAP+zAAAAAQAAAAEAAE/7M6tfDzz1AAMD6AAAAADif2YAAAAAAOJ/ZgAAHAAAAcICvAAAAAgAAgABAAAAAAABAAAC7v8GAAAB9AAcAC0BwgABAAAAAAAAAAAAAAAAAAAAAgH0ADIBzwAcAAAAAAAAACQAAABcAAEAAAACAAgAAQAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAHAFoAAwABBAkAAABoAAAAAwABBAkAAQAOAGgAAwABBAkAAgAOAHYAAwABBAkAAwAWAIQAAwABBAkABAAOAJoAAwABBAkABQAWAKgAAwABBAkABgAcAL4ARABlAHIAaQB2AGUAZAAgAGYAcgBvAG0AIABKAG8AcwBlAGYAaQBuACAAUwBhAG4AcwAuACAAUwBJAEwAIABPAHAAZQBuACAARgBvAG4AdAAgAEwAaQBjAGUAbgBzAGUAIAAxAC4AMQBaAGUAbgBuAG8AIABaAFIAZQBnAHUAbABhAHIAWgBlAG4AbgBvACAAWgAgADEALgAwAFoAZQBuAG4AbwAgAFoAVgBlAHIAcwBpAG8AbgAgADEALgAwAFoAZQBuAG4AbwBaAC0AUgBlAGcAdQBsAGEAcgADAAAAAAAA/7UAMgAAAAAAAAAAAAAAAAAAAAAAAAAA") format("truetype");
+  font-weight: 300 700;
+  unicode-range: U+007A;
+}
 @font-face {
   font-family: "Hanken Grotesk";
   src: url("../fonts/hanken-latin-ext.woff2") format("woff2");
@@ -194,23 +201,20 @@ html:not(.js) .ara { display: none; }
 .bolum { padding: var(--ara) var(--kenar); }
 .bolum-ust { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 48px; margin-bottom: clamp(40px, 6vw, 96px); }
 
-/* Vitrin: Projeler'den koyu zeminle ayrılır. Videolar yazısız, kendi alanlarında sürekli döner. Üstte kare, dikey, kare; altta iki kare. Hiçbiri kırpılmaz. */
-.vitrin { --bosluk: clamp(12px, 1.6vw, 28px); display: flex; flex-wrap: wrap; gap: var(--bosluk); padding: clamp(44px, 4.8vw, 96px) var(--kenar); background: var(--kahve); }
-.vitrin div { --birim: calc((100% - 2 * var(--bosluk)) / 2.5625 - .02px); position: relative; width: var(--birim); aspect-ratio: 1; overflow: hidden; background: var(--kahve); }
-.vitrin div:nth-child(2) { width: calc(var(--birim) * .5625); aspect-ratio: 9 / 16; }
-.vitrin div:nth-child(n + 4) { width: calc((100% - var(--bosluk)) / 2 - .02px); }
-.vitrin video { width: 100%; height: 100%; object-fit: cover; }
-.vitrin video { cursor: pointer; }
+/* Vitrin: Projeler'den koyu zeminle ayrılır. Videolar yazısız, kendi alanlarında sürekli döner. */
+.vitrin { --bosluk: clamp(12px, 1.6vw, 28px); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--bosluk); padding: clamp(44px, 4.8vw, 96px) var(--kenar); background: var(--kahve); }
+.vitrin h2 { width: 100%; margin-bottom: clamp(12px, 1.6vw, 28px); font-size: clamp(2.5rem, 1.6rem + 2.6vw, 4.75rem); color: var(--krem); }
+/* Beş kutu da aynı boyda; yalnızca dikey video (Başak) kareye kırpılır */
+.vitrin div { position: relative; width: calc((100% - 2 * var(--bosluk)) / 3 - .02px); aspect-ratio: 1; overflow: hidden; }
+.vitrin:not([hidden]) + .hakkimizda { margin-top: var(--ara); }
+.vitrin video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; cursor: pointer; }
 .vitrin p { position: absolute; left: 12px; bottom: 12px; display: flex; gap: 8px; margin: 0; }
 .vitrin button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgb(55 45 43 / .78); color: var(--krem); cursor: pointer; transition: background-color .3s, color .3s; }
 .vitrin button svg { width: 22px; height: 22px; }
 .vitrin button:is(:hover, .acik) { background: var(--krem); color: var(--kahve); }
 .vitrin button:focus-visible { outline-color: var(--krem); outline-offset: 3px; }
-@media (max-width: 600px) {
-  .vitrin div, .vitrin div:nth-child(2) { width: 100%; }
-}
-
-/* Projeler */
+@media (max-width: 900px) { .vitrin div { width: calc((100% - var(--bosluk)) / 2 - .02px); } }
+@media (max-width: 600px) { .vitrin div { width: 100%; } }
 .projeler { padding: clamp(20px, 2.4vw, 36px) var(--kenar) var(--ara); border-top: 1px solid var(--cizgi); }
 .arac { display: flex; justify-content: space-between; gap: 24px; margin-bottom: clamp(16px, 2vw, 28px); }
 .suzgec, .gorunum { display: flex; align-items: center; gap: clamp(26px, 5vw, 72px); }
