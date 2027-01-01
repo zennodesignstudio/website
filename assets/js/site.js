@@ -44,7 +44,7 @@
     bolumler.forEach((b, i) => { if (b.getBoundingClientRect().top <= sinir) secili = i; });
     /* Videolar Projeler'e dahil değil, oradayken menüde işaret yok */
     const v = $(".vitrin"), k = v && v.getBoundingClientRect();
-    if (k && k.height && k.top <= sinir && k.bottom > sinir) secili = -1;
+    if (k && k.height && k.top <= sinir && secili >= 0 && bolumler[secili].getBoundingClientRect().top < k.top) secili = -1;
     baglar.forEach((a, i) => { if (i === secili) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
   }
   let bekliyor = false;
