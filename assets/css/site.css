@@ -116,18 +116,26 @@ html:not(.js) .ara { display: none; }
   html:not(.js) .menu ul { gap: 12px; font-size: .9rem; }
 }
 
-/* Giriş */
-.giris { --gorsel: min(calc(100svh - var(--ust)), 56vw); display: grid; grid-template-columns: 1fr var(--gorsel); }
-.giris-gorsel { width: var(--gorsel); height: auto; }
-.giris-yazi { container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: clamp(24px, 9svh, 88px) clamp(28px, 3vw, 56px) clamp(24px, 4svh, 40px) var(--kenar); }
-.giris h1 { margin-left: -.03em; font-size: min(17cqi, 13.8svh, 9.2rem); line-height: 1; letter-spacing: -.04em; white-space: nowrap; }
+/* Giriş: render ekranı kaplar, sayfa kaydıkça içine doğru ilerlenir */
+.giris { --yuk: max(380px, calc(100svh - var(--ust))); --kare: max(100vw, var(--yuk)); background: var(--kahve); color: var(--krem); }
+.giris-sabit { position: sticky; top: var(--ust); height: var(--yuk); overflow: hidden; isolation: isolate; }
+.giris-gorsel { position: absolute; left: calc(50% - var(--kare) * .5); top: min(0px, max(var(--yuk) - var(--kare), var(--yuk) / 2 - var(--kare) * .47)); width: var(--kare); max-width: none; height: var(--kare); transform-origin: 53% 56%; }
+.giris-yazi { position: absolute; inset: 0; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(8px, 1.6svh, 18px); padding: 24px var(--kenar) clamp(20px, 4svh, 40px); }
+.giris-yazi::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(to top right, rgb(55 45 43 / .86), rgb(55 45 43 / .5) 28%, transparent 54%), linear-gradient(to top, rgb(55 45 43 / .6), transparent 34%); }
+.giris-yazi::before, .giris :is(.giris-tanim, h1, .giris-alt, .asagi b) { opacity: calc(1 - var(--git, 0)); }
+.giris.icerde :is(.giris-tanim, h1, .giris-alt) { visibility: hidden; }
+.giris h1 { margin-left: -.03em; font-size: min(5vw, 10svh, 5.75rem); line-height: 1; letter-spacing: -.04em; white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .giris { height: calc(var(--yuk) + 190svh); }
+}
 .satir { display: block; overflow: clip; overflow-clip-margin: .3em; }
 .satir > span { display: block; }
-.halka { display: inline-block; width: .38em; height: .38em; margin-left: .03em; border: .082em solid; border-radius: 50%; vertical-align: .44em; }
 .giris-son { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
 .giris-alt { display: flex; flex-direction: column; align-items: flex-start; }
 .asagi { flex: none; display: grid; justify-items: center; text-align: center; gap: 10px; font-size: 1rem; line-height: 1.3; text-decoration: none; }
 :is(.asagi, .kaydir) span { display: grid; place-items: center; width: 52px; height: 52px; overflow: hidden; border: 1px solid; border-radius: 50%; transition: background-color .3s, color .3s; }
+.asagi span { background: var(--krem); border-color: var(--krem); color: var(--kahve); }
+.asagi b { font-weight: 400; text-shadow: 0 0 14px rgb(55 45 43 / .9), 0 0 4px rgb(55 45 43 / .7); }
 :is(.asagi, .kaydir):hover span { background: var(--kahve); border-color: var(--kahve); color: var(--krem); }
 :is(.asagi, .kaydir) svg { width: 24px; height: 24px; }
 
@@ -148,27 +156,14 @@ html:not(.js) .ara { display: none; }
 @media (max-width: 800px) {
   .asagi { width: min-content; }
 }
-@media (max-height: 720px) and (min-width: 801px) {
-  .giris-yazi { gap: 16px; }
-}
-@media (max-height: 620px) and (min-width: 801px) {
-  .asagi { display: flex; align-items: center; }
-  .asagi span { width: 44px; height: 44px; }
-}
-@media (max-height: 620px) and (min-width: 1200px) {
-  .giris-alt { flex-direction: row; gap: 4px 40px; }
-}
+.giris-alt { flex-direction: row; flex-wrap: wrap; gap: 0 32px; }
 .giris-alt a { padding: 8px 0; font-size: 1rem; text-underline-offset: 8px; text-decoration-thickness: 1.5px; }
 .giris-alt .giris-proje { text-decoration: none; }
 .giris-alt a:hover { text-decoration: underline 2px; }
 
-:lang(en) .giris h1 { font-size: min(15.6cqi, 13.8svh, 9.2rem); }
-
-@media (max-width: 800px), (max-aspect-ratio: 1/1) {
-  .giris { display: flex; flex-direction: column; }
-  .giris-gorsel { order: -1; width: 100%; }
-  .giris-yazi { gap: 24px; padding: 32px var(--kenar) 40px; }
-  .giris h1, :lang(en) .giris h1 { order: -1; font-size: min(15.2cqi, 7.4rem); }
+@media (max-width: 800px) {
+  .giris h1 { font-size: min(13vw, 9svh); }
+  .giris-alt { flex-direction: column; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -177,13 +172,11 @@ html:not(.js) .ara { display: none; }
   .satir:nth-of-type(2) > span { animation-delay: .15s; }
   .satir:nth-of-type(3) > span { animation-delay: .27s; }
   .satir:nth-of-type(4) > span { animation-delay: .39s; }
-  .halka { animation: otur .7s 1.15s var(--yumusak) both; }
   :is(.asagi, .kaydir) svg { animation: in 2.2s var(--yumusak) infinite; }
 }
 @keyframes ac { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
 @keyframes yuksel { from { transform: translateY(60%); opacity: 0; } }
 @keyframes in { 0% { transform: translateY(-42px); } 28%, 72% { transform: none; } 100% { transform: translateY(42px); } }
-@keyframes otur { from { transform: translateY(1.1em) scale(.4); opacity: 0; } }
 
 /* Bölümler */
 .bolum { padding: var(--ara) var(--kenar); }
