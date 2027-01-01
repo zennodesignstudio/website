@@ -42,6 +42,9 @@
     const sinir = innerHeight * 0.4;
     let secili = -1;
     bolumler.forEach((b, i) => { if (b.getBoundingClientRect().top <= sinir) secili = i; });
+    /* Videolar Projeler'e dahil değil, oradayken menüde işaret yok */
+    const v = $(".vitrin"), k = v && v.getBoundingClientRect();
+    if (k && k.height && k.top <= sinir && k.bottom > sinir) secili = -1;
     baglar.forEach((a, i) => { if (i === secili) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
   }
   let bekliyor = false;
@@ -145,87 +148,70 @@
     $(".arac").hidden = false;
   }
 
-  /* Animasyonlar: videolar sırayla ve sessiz oynar, bölüm ekrandan çıkınca durur */
-  const animasyonlu = liste.filter((p) => p.animasyon).sort((a, b) => a.animasyon.sira - b.animasyon.sira);
-  const anlat = (p) => y(p.animasyon.aciklama, p.animasyon.aciklamaEn);
-  const bolum = $(".animasyon");
-  if (bolum && animasyonlu.length) (() => {
-    const kucukEkran = matchMedia("(max-width: 800px)").matches;
+  /* Vitrin: her video kendi alanında sürekli döner, ekranda değilken dinlenir. Aynı anda en çok bir videonun sesi açık olur. */
+  const vitrin = $(".vitrin");
+  const videolu = liste.filter((p) => p.animasyon).map((p) => p.animasyon).sort((a, b) => a.sira - b.sira);
+  if (vitrin && videolu.length) {
     const sakin = matchMedia("(prefers-reduced-motion: reduce)").matches || Boolean(navigator.connection && navigator.connection.saveData);
-    let simdi = 0, ekranda = false, durduruldu = sakin, sessiz = true;
-    const parcalar = animasyonlu.map((p, i) => {
-      const a = p.animasyon;
-      const video = oge("video", { muted: true, playsInline: true, preload: "none", width: a.en, height: a.boy });
-      video.setAttribute("playsinline", "");
-      video.setAttribute("aria-label", `${p.ad}: ${anlat(p)}`);
-      const cerceve = oge("div", { className: "kare" }, video);
-      const cizgi = oge("i");
-      const sec = oge("button", { type: "button" }, oge("strong", { textContent: p.ad }), oge("span", { textContent: anlat(p) }), cizgi);
-      sec.addEventListener("click", () => { durduruldu = false; gec(i); });
-      video.addEventListener("timeupdate", () => { if (i === simdi && video.duration) cizgi.style.transform = `scaleX(${video.currentTime / video.duration})`; });
-      video.addEventListener("ended", () => { if (i === simdi) gec((i + 1) % parcalar.length); });
-      video.addEventListener("click", () => { durduruldu = !durduruldu; uygula(); });
-      return { p, a, video, cerceve, cizgi, sec, yuklendi: false };
-    });
-    /* Video ve kapak yalnızca sırası gelince indirilir */
-    const yukle = (x) => {
-      if (x.yuklendi) return;
-      x.yuklendi = true;
-      x.video.poster = KOK + x.a.kapak;
-      x.cerceve.style.setProperty("--kapak", `url("${new URL(KOK + x.a.kapak, location.href).href}")`);
-      x.video.src = KOK + ((kucukEkran && x.a.kucuk) || x.a.dosya);
+    const HOPARLOR = "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z";
+    const SIMGE = { dur: "M8.5 5.5v13M15.5 5.5v13", oyna: "M8 5l11 7-11 7z", sesli: `${HOPARLOR}M15.5 9a4.2 4.2 0 010 6M18 6.5a7.8 7.8 0 010 11`, sessiz: `${HOPARLOR}M16 9.5l5 5M21 9.5l-5 5` };
+    const yaz = (d, simge, ad) => {
+      d.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${SIMGE[simge]}"/></svg>`;
+      d.title = ad;
+      d.setAttribute("aria-label", ad);
     };
-    const oynat = oge("button", { type: "button" });
-    const ses = oge("button", { type: "button" });
-    const incele = oge("a");
-    function uygula() {
-      const x = parcalar[simdi];
-      const oynasin = ekranda && !durduruldu;
-      parcalar.forEach((d) => { d.video.muted = sessiz; if (d !== x) d.video.pause(); });
-      if (oynasin) {
-        yukle(x);
-        const s = x.video.play();
-        /* Tarayıcı sesli oynatmaya izin vermezse sessiz sürdür, ona da izin yoksa durdur */
+    vitrin.hidden = false;
+    const kutular = videolu.map((a, sira) => {
+      const video = oge("video", { muted: true, defaultMuted: true, loop: true, playsInline: true, preload: "none", width: a.en, height: a.boy });
+      video.setAttribute("playsinline", "");
+      video.setAttribute("aria-label", y(a.aciklama, a.aciklamaEn));
+      const oynat = oge("button", { type: "button" }), ses = oge("button", { type: "button" });
+      const dugmeler = oge("p", {}, oynat, ses);
+      dugmeler.setAttribute("role", "group");
+      dugmeler.setAttribute("aria-label", y(a.aciklama, a.aciklamaEn));
+      const kutu = oge("div", {}, video, dugmeler);
+      vitrin.append(kutu);
+      /* İlk video sesli başlamayı dener */
+      const x = { sesli: sira === 0 && !sakin, durdu: sakin, ekranda: false, uygula };
+      function uygula() {
+        video.muted = !x.sesli;
+        yaz(oynat, x.durdu ? "oyna" : "dur", x.durdu ? y("Oynat", "Play") : y("Durdur", "Pause"));
+        yaz(ses, x.sesli ? "sesli" : "sessiz", x.sesli ? y("Sesi kapat", "Sound off") : y("Sesi aç", "Sound on"));
+        ses.classList.toggle("acik", x.sesli);
+        if (!x.ekranda || x.durdu || document.hidden) { video.pause(); return; }
+        const s = video.play();
+        /* Tarayıcı sesli başlatmaya izin vermezse sessiz sürdür, ona da izin yoksa durdur */
         if (s) s.catch((h) => {
-          if (h.name !== "NotAllowedError" || x !== parcalar[simdi]) return;
-          if (sessiz) durduruldu = true; else sessiz = true;
+          if (h.name !== "NotAllowedError") return;
+          if (x.sesli) x.sesli = false; else x.durdu = true;
           uygula();
         });
-      } else x.video.pause();
-      oynat.textContent = durduruldu ? y("Oynat", "Play") : y("Durdur", "Pause");
-      ses.textContent = sessiz ? y("Sesi aç", "Sound on") : y("Sesi kapat", "Sound off");
-    }
-    function gec(i) {
-      simdi = i;
-      const x = parcalar[i];
-      yukle(x);
-      x.video.currentTime = 0;
-      parcalar.forEach((d) => {
-        const acik = d === x;
-        d.cerceve.classList.toggle("acik", acik);
-        d.video.inert = !acik;
-        d.cizgi.style.transform = "scaleX(0)";
-        if (acik) d.sec.setAttribute("aria-current", "true"); else d.sec.removeAttribute("aria-current");
+      }
+      const durdurOynat = () => { x.durdu = !x.durdu; uygula(); };
+      oynat.addEventListener("click", durdurOynat);
+      video.addEventListener("click", durdurOynat);
+      ses.addEventListener("click", () => {
+        const ac = !x.sesli;
+        if (ac) { kutular.forEach((d) => { if (d !== x && d.sesli) { d.sesli = false; d.uygula(); } }); x.durdu = false; }
+        x.sesli = ac;
+        uygula();
       });
-      incele.href = baglanti(x.p);
-      incele.textContent = y("Projeyi inceleyin", "View the project");
-      incele.setAttribute("aria-label", `${incele.textContent}: ${x.p.ad}`);
+      /* Kapak ve video yaklaşınca indirilir; küçük sürüm yetiyorsa o seçilir */
+      new IntersectionObserver(([k], g) => {
+        if (!k.isIntersecting) return;
+        g.disconnect();
+        const gereken = k.boundingClientRect.width * Math.min(devicePixelRatio || 1, 2);
+        const kucukYeter = innerWidth <= 800 || gereken <= (a.en === a.boy ? 720 : 540) * 1.15;
+        video.poster = KOK + a.kapak;
+        video.src = KOK + ((kucukYeter && a.kucuk) || a.dosya);
+        new IntersectionObserver(([g2]) => { x.ekranda = g2.isIntersecting; uygula(); }, { threshold: 0.15 }).observe(kutu);
+      }, { rootMargin: "600px 0px" }).observe(kutu);
+      document.addEventListener("visibilitychange", uygula);
       uygula();
-    }
-    oynat.addEventListener("click", () => { durduruldu = !durduruldu; uygula(); });
-    ses.addEventListener("click", () => { sessiz = !sessiz; if (!sessiz) durduruldu = false; uygula(); });
-    $(".sahne", bolum).append(...parcalar.map((x) => x.cerceve));
-    $("ol", bolum).append(...parcalar.map((x) => oge("li", {}, x.sec)));
-    $(".animasyon-alt", bolum).append(oynat, ses, incele);
-    bolum.hidden = false;
-    let basladi = false;
-    new IntersectionObserver(([k]) => {
-      if (k.isIntersecting && !basladi) { basladi = true; gec(0); }
-    }, { rootMargin: "600px 0px" }).observe(bolum);
-    new IntersectionObserver(([k]) => { ekranda = k.isIntersecting; if (basladi) uygula(); }, { threshold: 0.35 }).observe($(".sahne", bolum));
-    document.addEventListener("visibilitychange", () => { if (!document.hidden && basladi) uygula(); });
+      return x;
+    });
     ustGuncelle();
-  })();
+  }
 
   /* 360 tur: eş dikdörtgen görseller WebGL ile çizilir, kütüphane kullanılmaz */
   function turKur(p) {
@@ -547,7 +533,6 @@
     const sade = (m) => ` ${m.toLocaleLowerCase("tr").replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim()}`;
     const kayit = (grup, baslik, metin, href) => ({ grup, baslik, metin, href, b: sade(baslik), m: sade(`${grup} ${baslik} ${metin}`) });
     const projeKayit = liste.map((p) => kayit(y("Proje", "Project"), p.ad, `${p.altbaslik}. ${p.metin.join(" ")} ${tur(p.kategori)}`, baglanti(p)));
-    const animasyonKayit = animasyonlu.map((p) => kayit(y("Animasyon", "Animation"), p.ad, anlat(p), `${anaSayfa ? "" : "index.html"}#animasyonlar`));
     const turKayit = liste.filter((p) => p.tur).map((p) => kayit(y("360 Tur", "360 Tour"), p.ad, y(p.tur.aciklama, p.tur.aciklamaEn), `${baglanti(p)}#tur`));
     const yazi = (e) => (e ? e.textContent.replace(/\s+/g, " ").trim() : "");
     const sayfaKayit = (d) => {
@@ -566,7 +551,7 @@
     let kayitlar = null;
     async function hazirla() {
       if (kayitlar) return;
-      const hazirKayit = [...projeKayit, ...turKayit, ...animasyonKayit];
+      const hazirKayit = [...projeKayit, ...turKayit];
       kayitlar = hazirKayit;
       if (anaSayfa) { kayitlar = [...hazirKayit, ...sayfaKayit(document)]; return; }
       try {
@@ -629,7 +614,7 @@
       const ilkGorunur = r && r.bottom > ust.offsetHeight && r.top < innerHeight;
       kaydir.classList.toggle("acik", !ilkGorunur && kalan() > 8);
       const k = halka.getBoundingClientRect(), orta = k.top + k.height / 2;
-      kaydir.classList.toggle("koyu", [...document.querySelectorAll(".animasyon, .surec, .tur, .alt")].some((b) => {
+      kaydir.classList.toggle("koyu", [...document.querySelectorAll(".vitrin, .surec, .tur, .alt")].some((b) => {
         const s = b.getBoundingClientRect();
         return s.top <= orta && s.bottom >= orta;
       }));
