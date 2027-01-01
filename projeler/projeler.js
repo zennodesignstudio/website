@@ -1,97 +1,6 @@
 /* Sitedeki projeler. Nasıl ekleneceği OKU.md dosyasında. */
 window.PROJELER = [
   {
-    "kod": "bone-monte",
-    "ad": "Bone - Monte",
-    "altbaslik": "Kafe ve Pastane Tasarımı",
-    "kategori": "Ticari",
-    "yer": "",
-    "yil": "",
-    "animasyon": { "sira": 4, "dosya": "projeler/bone-monte/animasyon.mp4", "kucuk": "projeler/bone-monte/animasyon-k.mp4", "kapak": "projeler/bone-monte/animasyon.webp", "en": 1080, "boy": 1080, "aciklama": "Gündelik akış içinde iç mekân", "aciklamaEn": "The interior in its daily flow" },
-    "metin": [
-      "Bir kahve molasını mekân deneyimine dönüştüren bir tasarım.",
-      "Bone - Monte'de, içeri adım atıldığı anda kendini hissettiren, sıcak ve akılda kalan bir atmosfer kurguladık. Işığı yalnızca aydınlatan bir unsur olarak değil, mekânın kimliğini belirleyen ana fikir olarak ele aldık.",
-      "Sergileme, servis ve oturma alanlarını tek bir bütünün parçaları olarak düşündük. Cephede başlayan ritim iç mekânda da devam ediyor, sokaktan masaya uzanan kesintisiz bir dil oluşuyor."
-    ],
-    "galeri": [
-      { "dosya": "projeler/bone-monte/01.webp", "kucuk": "projeler/bone-monte/01-k.webp", "aciklama": "Küre lambaların altında orta banko ve servis tezgâhı", "en": 1800, "boy": 1800 },
-      { "dosya": "projeler/bone-monte/02.webp", "kucuk": "projeler/bone-monte/02-k.webp", "aciklama": "Kemerli vitrinleriyle cephenin karşıdan görünümü", "en": 1800, "boy": 1800 },
-      { "dosya": "projeler/bone-monte/03.webp", "kucuk": "projeler/bone-monte/03-k.webp", "aciklama": "Cephenin sokaktan yakın görünümü", "en": 1800, "boy": 1800 },
-      { "dosya": "projeler/bone-monte/04.webp", "kucuk": "projeler/bone-monte/04-k.webp", "aciklama": "Orta banko ve kemerli pencereler", "en": 1800, "boy": 1800 },
-      { "dosya": "projeler/bone-monte/05.webp", "kucuk": "projeler/bone-monte/05-k.webp", "aciklama": "Yuvarlak masalar ve orta banko", "en": 1800, "boy": 1800 },
-      { "dosya": "projeler/bone-monte/06.webp", "kucuk": "projeler/bone-monte/06-k.webp", "aciklama": "Kemerli pencere önündeki oturma alanı", "en": 1800, "boy": 1800 },
-      { "dosya": "projeler/bone-monte/07.webp", "kucuk": "projeler/bone-monte/07-k.webp", "aciklama": "Kahve tezgâhı ve orta banko", "en": 1800, "boy": 1800 },
-      { "dosya": "projeler/bone-monte/08.webp", "kucuk": "projeler/bone-monte/08-k.webp", "aciklama": "Duvar boyunca uzanan oturma alanı", "en": 1800, "boy": 1800 },
-      { "dosya": "projeler/bone-monte/09.webp", "kucuk": "projeler/bone-monte/09-k.webp", "aciklama": "Duvar resminin önündeki masalar", "en": 1800, "boy": 1800 },
-      { "dosya": "projeler/bone-monte/10.webp", "kucuk": "projeler/bone-monte/10-k.webp", "aciklama": "Oturma köşesinin yakın görünümü", "en": 1800, "boy": 1800 }
-    ],
-    "en": {
-      "altbaslik": "Café and Patisserie Design",
-      "metin": [
-        "A design that turns a coffee break into a spatial experience.",
-        "At Bone - Monte, we set out to create a warm, memorable atmosphere that makes itself felt from the first step inside. We treated light not merely as a source of illumination but as the main idea that defines the identity of the space.",
-        "We thought of the display, service and seating areas as parts of a single whole. The rhythm that begins on the façade continues inside, forming an unbroken language that runs from the street to the table."
-      ],
-      "gorseller": [
-        "Central counter and service counter beneath globe lamps",
-        "Front view of the façade with its arched windows",
-        "Close view of the façade from the street",
-        "Central counter and arched windows",
-        "Round tables and the central counter",
-        "Seating area by the arched window",
-        "Coffee counter and central counter",
-        "Seating area running along the wall",
-        "Tables in front of the mural",
-        "Close view of the seating corner"
-      ]
-    }
-  },
-  {
-    "kod": "st-konut",
-    "ad": "ST Konut",
-    "altbaslik": "Mutfak ve Banyo Tasarımı",
-    "kategori": "Konut",
-    "yer": "",
-    "yil": "",
-    "metin": [
-      "Aynı evin içinde iki farklı ruh hâli.",
-      "ST Konut'ta her mekânı kendi karakteriyle ele aldık. Mutfağı gün ışığıyla canlanan, birlikte vakit geçirmeye davet eden bir buluşma alanı olarak kurguladık. Banyoda ise daha cesur, daha içe dönük ve teatral bir atmosfer tercih ettik.",
-      "Klasik izleri çağdaş bir bakışla yorumlayan bu yaklaşım, birbirinden farklı iki mekânı ortak bir tasarım dilinde buluşturuyor."
-    ],
-    "galeri": [
-      { "dosya": "projeler/st-konut/01.webp", "kucuk": "projeler/st-konut/01-k.webp", "aciklama": "Mutfak adası ve kemerli pencere", "en": 1800, "boy": 1800 },
-      { "dosya": "projeler/st-konut/02.webp", "kucuk": "projeler/st-konut/02-k.webp", "aciklama": "Mutfak adası ve kemerli raf nişi", "en": 1800, "boy": 1800 },
-      { "dosya": "projeler/st-konut/03.webp", "kucuk": "projeler/st-konut/03-k.webp", "aciklama": "Kemerli pencerenin önündeki mutfak tezgâhı", "en": 1800, "boy": 1800 },
-      { "dosya": "projeler/st-konut/04.webp", "kucuk": "projeler/st-konut/04-k.webp", "aciklama": "Mutfak adasının üstten görünümü", "en": 1800, "boy": 1800 },
-      { "dosya": "projeler/st-konut/05.webp", "kucuk": "projeler/st-konut/05-k.webp", "aciklama": "Yuvarlak aynalı lavabo", "en": 1440, "boy": 1800 },
-      { "dosya": "projeler/st-konut/06.webp", "kucuk": "projeler/st-konut/06-k.webp", "aciklama": "Duş bölmesi ve lavabo", "en": 1440, "boy": 1800 },
-      { "dosya": "projeler/st-konut/07.webp", "kucuk": "projeler/st-konut/07-k.webp", "aciklama": "Banyonun girişten görünümü", "en": 1440, "boy": 1800 },
-      { "dosya": "projeler/st-konut/08.webp", "kucuk": "projeler/st-konut/08-k.webp", "aciklama": "Banyoda duvar çerçeveleri ve tablo", "en": 1440, "boy": 1800 },
-      { "dosya": "projeler/st-konut/09.webp", "kucuk": "projeler/st-konut/09-k.webp", "aciklama": "Klozet ve duvar aydınlatması", "en": 1440, "boy": 1800 },
-      { "dosya": "projeler/st-konut/10.webp", "kucuk": "projeler/st-konut/10-k.webp", "aciklama": "Lavabonun yakın görünümü", "en": 1440, "boy": 1800 }
-    ],
-    "en": {
-      "altbaslik": "Kitchen and Bathroom Design",
-      "metin": [
-        "Two different moods within the same home.",
-        "At ST Konut, we approached each space through its own character. We conceived the kitchen as a gathering place that comes alive with daylight and invites people to spend time together. In the bathroom, we chose a bolder, more introverted and theatrical atmosphere.",
-        "Interpreting classical traces with a contemporary eye, this approach brings two distinct spaces together in a shared design language."
-      ],
-      "gorseller": [
-        "Kitchen island and arched window",
-        "Kitchen island and arched shelving niche",
-        "Kitchen counter in front of the arched window",
-        "Kitchen island seen from above",
-        "Washbasin with round mirror",
-        "Shower enclosure and washbasin",
-        "The bathroom seen from the entrance",
-        "Wall mouldings and painting in the bathroom",
-        "Toilet and wall lighting",
-        "Close view of the washbasin"
-      ]
-    }
-  },
-  {
     "kod": "ekmira-firin",
     "ad": "Ekmira Fırın",
     "altbaslik": "İç Mekân Tasarımı",
@@ -140,55 +49,6 @@ window.PROJELER = [
         "Display cases along the counter",
         "Passage between the counters",
         "Shelves in front of the window"
-      ]
-    }
-  },
-  {
-    "kod": "ns-konut",
-    "ad": "NŞ Konut",
-    "altbaslik": "Yatak Odası ve Banyo Tasarımı",
-    "kategori": "Konut",
-    "yer": "",
-    "yil": "",
-    "animasyon": { "sira": 5, "dosya": "projeler/ns-konut/animasyon.mp4", "kapak": "projeler/ns-konut/animasyon.webp", "en": 720, "boy": 720, "aciklama": "Yatak odası ve gün ışığı", "aciklamaEn": "The bedroom and daylight" },
-    "tur": {
-      "kapak": "projeler/ns-konut/360-kapak.webp", "aciklama": "Banyoyu iki ayrı noktadan gezin", "aciklamaEn": "Explore the bathroom from two viewpoints",
-      "noktalar": [
-        { "ad": "Giriş tarafı", "adEn": "Entrance side", "dosya": "projeler/ns-konut/360-1.webp", "kucuk": "projeler/ns-konut/360-1-k.webp", "yon": 0, "bakis": [-28, -10], "gecis": [0, -31] },
-        { "ad": "Pencere önü", "adEn": "By the window", "dosya": "projeler/ns-konut/360-2.webp", "kucuk": "projeler/ns-konut/360-2-k.webp", "yon": 180, "bakis": [212, -10], "gecis": [180, -31] }
-      ]
-    },
-    "metin": [
-      "Günün temposundan uzaklaşıp kendine dönmek için tasarlanmış bir yaşam alanı.",
-      "NŞ Konut'ta yatak odası ve banyoyu aynı hikâyenin iki bölümü olarak ele aldık. Yumuşak geçişler ve katmanlı ışıkla, dinlenme hissini öne çıkaran sakin bir atmosfer oluşturduk.",
-      "Her iki mekânın kendine ait güçlü bir karakteri var. Onları bir araya getiren ise aynı sıcaklık ve detaylara gösterilen aynı özen."
-    ],
-    "galeri": [
-      { "dosya": "projeler/ns-konut/01.webp", "kucuk": "projeler/ns-konut/01-k.webp", "aciklama": "Yatak odasının karşıdan görünümü", "en": 1800, "boy": 1800 },
-      { "dosya": "projeler/ns-konut/02.webp", "kucuk": "projeler/ns-konut/02-k.webp", "aciklama": "Yatak odasında televizyon duvarı", "en": 1800, "boy": 1800 },
-      { "dosya": "projeler/ns-konut/03.webp", "kucuk": "projeler/ns-konut/03-k.webp", "aciklama": "Yatak odasında giyinme bölümüne geçiş", "en": 1800, "boy": 1800 },
-      { "dosya": "projeler/ns-konut/04.webp", "kucuk": "projeler/ns-konut/04-k.webp", "aciklama": "Komodin ve yatağın yakın görünümü", "en": 1800, "boy": 1800 },
-      { "dosya": "projeler/ns-konut/05.webp", "kucuk": "projeler/ns-konut/05-k.webp", "aciklama": "Dalgalı aynalı makyaj köşesi", "en": 1800, "boy": 1800 },
-      { "dosya": "projeler/ns-konut/06.webp", "kucuk": "projeler/ns-konut/06-k.webp", "aciklama": "Manzaralı pencere ve lavabo tezgâhı", "en": 1800, "boy": 1800 },
-      { "dosya": "projeler/ns-konut/07.webp", "kucuk": "projeler/ns-konut/07-k.webp", "aciklama": "Duş ve lavabo tezgâhı", "en": 1800, "boy": 1800 },
-      { "dosya": "projeler/ns-konut/08.webp", "kucuk": "projeler/ns-konut/08-k.webp", "aciklama": "Duş bölmesi ve banyo girişi", "en": 1800, "boy": 1800 }
-    ],
-    "en": {
-      "altbaslik": "Bedroom and Bathroom Design",
-      "metin": [
-        "A living space designed for stepping away from the pace of the day and returning to yourself.",
-        "At NŞ Konut, we treated the bedroom and bathroom as two chapters of the same story. With soft transitions and layered light, we created a calm atmosphere that brings the feeling of rest to the fore.",
-        "Each space has a strong character of its own. What brings them together is the same warmth and the same care for detail."
-      ],
-      "gorseller": [
-        "Front view of the bedroom",
-        "Television wall in the bedroom",
-        "Passage from the bedroom to the dressing area",
-        "Close view of the bedside table and bed",
-        "Vanity corner with a wavy mirror",
-        "Window with a view and washbasin counter",
-        "Shower and washbasin counter",
-        "Shower enclosure and bathroom entrance"
       ]
     }
   },
@@ -243,6 +103,52 @@ window.PROJELER = [
     }
   },
   {
+    "kod": "bone-monte",
+    "ad": "Bone - Monte",
+    "altbaslik": "Kafe ve Pastane Tasarımı",
+    "kategori": "Ticari",
+    "yer": "",
+    "yil": "",
+    "animasyon": { "sira": 4, "dosya": "projeler/bone-monte/animasyon.mp4", "kucuk": "projeler/bone-monte/animasyon-k.mp4", "kapak": "projeler/bone-monte/animasyon.webp", "en": 1080, "boy": 1080, "aciklama": "Gündelik akış içinde iç mekân", "aciklamaEn": "The interior in its daily flow" },
+    "metin": [
+      "Bir kahve molasını mekân deneyimine dönüştüren bir tasarım.",
+      "Bone - Monte'de, içeri adım atıldığı anda kendini hissettiren, sıcak ve akılda kalan bir atmosfer kurguladık. Işığı yalnızca aydınlatan bir unsur olarak değil, mekânın kimliğini belirleyen ana fikir olarak ele aldık.",
+      "Sergileme, servis ve oturma alanlarını tek bir bütünün parçaları olarak düşündük. Cephede başlayan ritim iç mekânda da devam ediyor, sokaktan masaya uzanan kesintisiz bir dil oluşuyor."
+    ],
+    "galeri": [
+      { "dosya": "projeler/bone-monte/01.webp", "kucuk": "projeler/bone-monte/01-k.webp", "aciklama": "Küre lambaların altında orta banko ve servis tezgâhı", "en": 1800, "boy": 1800 },
+      { "dosya": "projeler/bone-monte/02.webp", "kucuk": "projeler/bone-monte/02-k.webp", "aciklama": "Kemerli vitrinleriyle cephenin karşıdan görünümü", "en": 1800, "boy": 1800 },
+      { "dosya": "projeler/bone-monte/03.webp", "kucuk": "projeler/bone-monte/03-k.webp", "aciklama": "Cephenin sokaktan yakın görünümü", "en": 1800, "boy": 1800 },
+      { "dosya": "projeler/bone-monte/04.webp", "kucuk": "projeler/bone-monte/04-k.webp", "aciklama": "Orta banko ve kemerli pencereler", "en": 1800, "boy": 1800 },
+      { "dosya": "projeler/bone-monte/05.webp", "kucuk": "projeler/bone-monte/05-k.webp", "aciklama": "Yuvarlak masalar ve orta banko", "en": 1800, "boy": 1800 },
+      { "dosya": "projeler/bone-monte/06.webp", "kucuk": "projeler/bone-monte/06-k.webp", "aciklama": "Kemerli pencere önündeki oturma alanı", "en": 1800, "boy": 1800 },
+      { "dosya": "projeler/bone-monte/07.webp", "kucuk": "projeler/bone-monte/07-k.webp", "aciklama": "Kahve tezgâhı ve orta banko", "en": 1800, "boy": 1800 },
+      { "dosya": "projeler/bone-monte/08.webp", "kucuk": "projeler/bone-monte/08-k.webp", "aciklama": "Duvar boyunca uzanan oturma alanı", "en": 1800, "boy": 1800 },
+      { "dosya": "projeler/bone-monte/09.webp", "kucuk": "projeler/bone-monte/09-k.webp", "aciklama": "Duvar resminin önündeki masalar", "en": 1800, "boy": 1800 },
+      { "dosya": "projeler/bone-monte/10.webp", "kucuk": "projeler/bone-monte/10-k.webp", "aciklama": "Oturma köşesinin yakın görünümü", "en": 1800, "boy": 1800 }
+    ],
+    "en": {
+      "altbaslik": "Café and Patisserie Design",
+      "metin": [
+        "A design that turns a coffee break into a spatial experience.",
+        "At Bone - Monte, we set out to create a warm, memorable atmosphere that makes itself felt from the first step inside. We treated light not merely as a source of illumination but as the main idea that defines the identity of the space.",
+        "We thought of the display, service and seating areas as parts of a single whole. The rhythm that begins on the façade continues inside, forming an unbroken language that runs from the street to the table."
+      ],
+      "gorseller": [
+        "Central counter and service counter beneath globe lamps",
+        "Front view of the façade with its arched windows",
+        "Close view of the façade from the street",
+        "Central counter and arched windows",
+        "Round tables and the central counter",
+        "Seating area by the arched window",
+        "Coffee counter and central counter",
+        "Seating area running along the wall",
+        "Tables in front of the mural",
+        "Close view of the seating corner"
+      ]
+    }
+  },
+  {
     "kod": "basak-firin",
     "ad": "Başak Fırın",
     "altbaslik": "İç Mekân Tasarımı",
@@ -281,6 +187,100 @@ window.PROJELER = [
         "Front view of the bread counter",
         "Drinks fridge and shelves",
         "Shelves around the column and the central counter"
+      ]
+    }
+  },
+  {
+    "kod": "ns-konut",
+    "ad": "NŞ Konut",
+    "altbaslik": "Yatak Odası ve Banyo Tasarımı",
+    "kategori": "Konut",
+    "yer": "",
+    "yil": "",
+    "animasyon": { "sira": 5, "dosya": "projeler/ns-konut/animasyon.mp4", "kapak": "projeler/ns-konut/animasyon.webp", "en": 720, "boy": 720, "aciklama": "Yatak odası ve gün ışığı", "aciklamaEn": "The bedroom and daylight" },
+    "tur": {
+      "kapak": "projeler/ns-konut/360-kapak.webp", "aciklama": "Banyoyu iki ayrı noktadan gezin", "aciklamaEn": "Explore the bathroom from two viewpoints",
+      "noktalar": [
+        { "ad": "Giriş tarafı", "adEn": "Entrance side", "dosya": "projeler/ns-konut/360-1.webp", "kucuk": "projeler/ns-konut/360-1-k.webp", "yon": 0, "bakis": [-28, -10], "gecis": [0, -31] },
+        { "ad": "Pencere önü", "adEn": "By the window", "dosya": "projeler/ns-konut/360-2.webp", "kucuk": "projeler/ns-konut/360-2-k.webp", "yon": 180, "bakis": [212, -10], "gecis": [180, -31] }
+      ]
+    },
+    "metin": [
+      "Günün temposundan uzaklaşıp kendine dönmek için tasarlanmış bir yaşam alanı.",
+      "NŞ Konut'ta yatak odası ve banyoyu aynı hikâyenin iki bölümü olarak ele aldık. Yumuşak geçişler ve katmanlı ışıkla, dinlenme hissini öne çıkaran sakin bir atmosfer oluşturduk.",
+      "Her iki mekânın kendine ait güçlü bir karakteri var. Onları bir araya getiren ise aynı sıcaklık ve detaylara gösterilen aynı özen."
+    ],
+    "galeri": [
+      { "dosya": "projeler/ns-konut/01.webp", "kucuk": "projeler/ns-konut/01-k.webp", "aciklama": "Yatak odasının karşıdan görünümü", "en": 1800, "boy": 1800 },
+      { "dosya": "projeler/ns-konut/02.webp", "kucuk": "projeler/ns-konut/02-k.webp", "aciklama": "Yatak odasında televizyon duvarı", "en": 1800, "boy": 1800 },
+      { "dosya": "projeler/ns-konut/03.webp", "kucuk": "projeler/ns-konut/03-k.webp", "aciklama": "Yatak odasında giyinme bölümüne geçiş", "en": 1800, "boy": 1800 },
+      { "dosya": "projeler/ns-konut/04.webp", "kucuk": "projeler/ns-konut/04-k.webp", "aciklama": "Komodin ve yatağın yakın görünümü", "en": 1800, "boy": 1800 },
+      { "dosya": "projeler/ns-konut/05.webp", "kucuk": "projeler/ns-konut/05-k.webp", "aciklama": "Dalgalı aynalı makyaj köşesi", "en": 1800, "boy": 1800 },
+      { "dosya": "projeler/ns-konut/06.webp", "kucuk": "projeler/ns-konut/06-k.webp", "aciklama": "Manzaralı pencere ve lavabo tezgâhı", "en": 1800, "boy": 1800 },
+      { "dosya": "projeler/ns-konut/07.webp", "kucuk": "projeler/ns-konut/07-k.webp", "aciklama": "Duş ve lavabo tezgâhı", "en": 1800, "boy": 1800 },
+      { "dosya": "projeler/ns-konut/08.webp", "kucuk": "projeler/ns-konut/08-k.webp", "aciklama": "Duş bölmesi ve banyo girişi", "en": 1800, "boy": 1800 }
+    ],
+    "en": {
+      "altbaslik": "Bedroom and Bathroom Design",
+      "metin": [
+        "A living space designed for stepping away from the pace of the day and returning to yourself.",
+        "At NŞ Konut, we treated the bedroom and bathroom as two chapters of the same story. With soft transitions and layered light, we created a calm atmosphere that brings the feeling of rest to the fore.",
+        "Each space has a strong character of its own. What brings them together is the same warmth and the same care for detail."
+      ],
+      "gorseller": [
+        "Front view of the bedroom",
+        "Television wall in the bedroom",
+        "Passage from the bedroom to the dressing area",
+        "Close view of the bedside table and bed",
+        "Vanity corner with a wavy mirror",
+        "Window with a view and washbasin counter",
+        "Shower and washbasin counter",
+        "Shower enclosure and bathroom entrance"
+      ]
+    }
+  },
+  {
+    "kod": "st-konut",
+    "ad": "ST Konut",
+    "altbaslik": "Mutfak ve Banyo Tasarımı",
+    "kategori": "Konut",
+    "yer": "",
+    "yil": "",
+    "metin": [
+      "Aynı evin içinde iki farklı ruh hâli.",
+      "ST Konut'ta her mekânı kendi karakteriyle ele aldık. Mutfağı gün ışığıyla canlanan, birlikte vakit geçirmeye davet eden bir buluşma alanı olarak kurguladık. Banyoda ise daha cesur, daha içe dönük ve teatral bir atmosfer tercih ettik.",
+      "Klasik izleri çağdaş bir bakışla yorumlayan bu yaklaşım, birbirinden farklı iki mekânı ortak bir tasarım dilinde buluşturuyor."
+    ],
+    "galeri": [
+      { "dosya": "projeler/st-konut/01.webp", "kucuk": "projeler/st-konut/01-k.webp", "aciklama": "Mutfak adası ve kemerli pencere", "en": 1800, "boy": 1800 },
+      { "dosya": "projeler/st-konut/02.webp", "kucuk": "projeler/st-konut/02-k.webp", "aciklama": "Mutfak adası ve kemerli raf nişi", "en": 1800, "boy": 1800 },
+      { "dosya": "projeler/st-konut/03.webp", "kucuk": "projeler/st-konut/03-k.webp", "aciklama": "Kemerli pencerenin önündeki mutfak tezgâhı", "en": 1800, "boy": 1800 },
+      { "dosya": "projeler/st-konut/04.webp", "kucuk": "projeler/st-konut/04-k.webp", "aciklama": "Mutfak adasının üstten görünümü", "en": 1800, "boy": 1800 },
+      { "dosya": "projeler/st-konut/05.webp", "kucuk": "projeler/st-konut/05-k.webp", "aciklama": "Yuvarlak aynalı lavabo", "en": 1440, "boy": 1800 },
+      { "dosya": "projeler/st-konut/06.webp", "kucuk": "projeler/st-konut/06-k.webp", "aciklama": "Duş bölmesi ve lavabo", "en": 1440, "boy": 1800 },
+      { "dosya": "projeler/st-konut/07.webp", "kucuk": "projeler/st-konut/07-k.webp", "aciklama": "Banyonun girişten görünümü", "en": 1440, "boy": 1800 },
+      { "dosya": "projeler/st-konut/08.webp", "kucuk": "projeler/st-konut/08-k.webp", "aciklama": "Banyoda duvar çerçeveleri ve tablo", "en": 1440, "boy": 1800 },
+      { "dosya": "projeler/st-konut/09.webp", "kucuk": "projeler/st-konut/09-k.webp", "aciklama": "Klozet ve duvar aydınlatması", "en": 1440, "boy": 1800 },
+      { "dosya": "projeler/st-konut/10.webp", "kucuk": "projeler/st-konut/10-k.webp", "aciklama": "Lavabonun yakın görünümü", "en": 1440, "boy": 1800 }
+    ],
+    "en": {
+      "altbaslik": "Kitchen and Bathroom Design",
+      "metin": [
+        "Two different moods within the same home.",
+        "At ST Konut, we approached each space through its own character. We conceived the kitchen as a gathering place that comes alive with daylight and invites people to spend time together. In the bathroom, we chose a bolder, more introverted and theatrical atmosphere.",
+        "Interpreting classical traces with a contemporary eye, this approach brings two distinct spaces together in a shared design language."
+      ],
+      "gorseller": [
+        "Kitchen island and arched window",
+        "Kitchen island and arched shelving niche",
+        "Kitchen counter in front of the arched window",
+        "Kitchen island seen from above",
+        "Washbasin with round mirror",
+        "Shower enclosure and washbasin",
+        "The bathroom seen from the entrance",
+        "Wall mouldings and painting in the bathroom",
+        "Toilet and wall lighting",
+        "Close view of the washbasin"
       ]
     }
   },
