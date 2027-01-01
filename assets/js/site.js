@@ -544,7 +544,8 @@
         ...topla(".surec li", yazi($("#surec-baslik", d)), "h3"),
         ...topla(".sorular details", y("Soru", "Question"), "summary"),
         ...[...d.querySelectorAll(".hakkimizda h3")].map((h) => kayit(yazi($("#hakkimizda-baslik", d)), yazi(h), yazi(h.nextElementSibling), `${yol}#hakkimizda`)),
-        kayit(y("İletişim", "Contact"), yazi($("#iletisim-baslik", d)), [...d.querySelectorAll("#iletisim address p, .cagri a, .takip h2, .takip a")].map((e) => e.getAttribute("aria-label") || yazi(e)).join(", "), `${yol}#iletisim`)
+        kayit(y("İletişim", "Contact"), yazi($("#iletisim-baslik", d)), [...d.querySelectorAll("#iletisim p, .alt-ust li, .takip h2, .takip a")].map((e) => e.getAttribute("aria-label") || yazi(e)).join(", "), `${yol}#iletisim`),
+        kayit(y("Form", "Form"), y("Proje Talep Formu", "Project Request Form"), y("Teklif alın, ön görüşme planlayın veya projenizi bize yazın.", "Get a quote, plan an initial meeting or write to us about your project."), "talep.html")
       ];
     };
 
@@ -642,12 +643,13 @@
   const form = $("#iletisim-formu");
   if (form) {
     const kural = {
-      ad: (v) => (v ? "" : y("Adınızı yazın.", "Enter your name.")),
-      eposta: (v) => (/^\S+@\S+\.\S+$/.test(v) ? "" : y("Geçerli bir e-posta adresi yazın.", "Enter a valid email address.")),
-      mesaj: (v) => (v ? "" : y("Mesajınızı yazın.", "Enter your message."))
+      ad: (v) => (v ? "" : y("Adınızı ve soyadınızı yazın.", "Enter your full name.")),
+      telefon: (v) => (/^\+?[\d\s().-]+$/.test(v) && v.replace(/\D/g, "").length >= 10 ? "" : y("Telefon numaranızı alan koduyla yazın.", "Enter your phone number with the area code.")),
+      eposta: (v) => (!v || /^\S+@\S+\.\S+$/.test(v) ? "" : y("Geçerli bir e-posta adresi yazın.", "Enter a valid email address.")),
+      mesaj: (v) => (v ? "" : y("Projenizi kısaca anlatın.", "Tell us briefly about your project."))
     };
     const denetle = (ad) => {
-      const alan = form.elements[ad];
+      const alan = $(`#${ad}`);
       const hata = kural[ad](alan.value.trim());
       alan.setAttribute("aria-invalid", String(Boolean(hata)));
       $(`#${ad}-hata`).textContent = hata;
@@ -655,32 +657,19 @@
     };
     form.noValidate = true;
 
-    /* Teklif ve ön görüşme düğmeleri: konuyu ve ilk cümleyi forma yazar */
-    let konuBasi = y("Proje görüşmesi", "Project enquiry");
-    let hazir = "";
-    document.querySelectorAll(".cagri a").forEach((a) => a.addEventListener("click", (e) => {
-      e.preventDefault();
-      konuBasi = a.dataset.konu;
-      const mesaj = form.elements.mesaj;
-      if (!mesaj.value.trim() || mesaj.value === hazir) {
-        mesaj.value = hazir = a.dataset.mesaj;
-        if (mesaj.getAttribute("aria-invalid") === "true") denetle("mesaj");
-      }
-      const alan = ["ad", "eposta"].map((ad) => form.elements[ad]).find((x) => !x.value.trim()) || mesaj;
-      alan.focus({ preventScroll: true });
-      alan.scrollIntoView({ block: "nearest" });
+    Object.keys(kural).forEach((ad) => $(`#${ad}`).addEventListener("input", () => {
+      if ($(`#${ad}`).getAttribute("aria-invalid") === "true") denetle(ad);
     }));
-    Object.keys(kural).forEach((ad) => form.elements[ad].addEventListener("input", () => {
-      if (form.elements[ad].getAttribute("aria-invalid") === "true") denetle(ad);
-    }));
+
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const yanlis = Object.keys(kural).filter((ad) => !denetle(ad));
-      if (yanlis.length) { form.elements[yanlis[0]].focus(); return; }
-      const d = Object.fromEntries(new FormData(form));
-      const konu = `${konuBasi}: ${d.ad.trim()}`;
-      const ileti = `${d.mesaj.trim()}\n\n${y("Ad soyad", "Name")}: ${d.ad.trim()}\n${y("E-posta", "Email")}: ${d.eposta.trim()}${d.tur ? `\n${y("Proje türü", "Project type")}: ${d.tur}` : ""}`;
-      $("#form-durum").textContent = y("E-posta uygulamanız açılıyor. Açılmazsa zennodesignstudio@gmail.com adresine yazabilirsiniz.", "Your email app is opening. If it does not, write to zennodesignstudio@gmail.com.");
+      if (yanlis.length) { $(`#${yanlis[0]}`).focus(); return; }
+      /* Boş bırakılan alanlar iletiye yazılmaz; proje özeti en başa gelir */
+      const satir = [...form.elements].filter((a) => a.name && a.id !== "mesaj" && a.value.trim()).map((a) => `${$(`label[for="${a.id}"]`).textContent.replace(" *", "")}: ${a.options ? a.selectedOptions[0].text : a.value.trim()}`);
+      const konu = `${y("Proje talebi", "Project enquiry")}: ${$("#ad").value.trim()}`;
+      const ileti = [$("#mesaj").value.trim(), "", ...satir].join("\r\n");
+      $("#form-durum").textContent = y("E-posta uygulamanız açılıyor. Mesajınız, oradan gönderdiğinizde bize ulaşır. Uygulama açılmazsa zennodesignstudio@gmail.com adresine yazabilirsiniz.", "Your email app is opening. Your message reaches us once you send it from there. If the app does not open, write to zennodesignstudio@gmail.com.");
       location.href = `mailto:zennodesignstudio@gmail.com?subject=${encodeURIComponent(konu)}&body=${encodeURIComponent(ileti)}`;
     });
   }
